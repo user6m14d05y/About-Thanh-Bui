@@ -1,14 +1,7 @@
 import Background3D from "@/components/Background3D";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
-  const navLinks = [
-    { label: "Home", active: true },
-    { label: "Studio", active: false },
-    { label: "About", active: false },
-    { label: "Journal", active: false },
-    { label: "Reach Us", active: false },
-  ];
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden">
       {/* 3D Animated Background */}
@@ -25,44 +18,10 @@ export default function Home() {
 
       {/* Content layer */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        {/* Navigation */}
-        <nav className="relative z-10">
-          <div className="flex flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto">
-            {/* Logo */}
-            <span
-              className="text-3xl tracking-tight text-foreground"
-              style={{ fontFamily: "Instrument Serif, serif" }}
-            >
-              Velorah<sup className="text-xs">®</sup>
-            </span>
-
-            {/* Nav links */}
-            <div className="hidden md:flex flex-row items-center gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href="#"
-                  className={`text-sm transition-colors ${
-                    link.active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-
-            {/* CTA button */}
-            <button className="liquid-glass rounded-full px-6 py-2.5 text-sm text-foreground transition-transform hover:scale-[1.03] cursor-pointer">
-              Begin Journey
-            </button>
-          </div>
-        </nav>
+        <Navbar />
 
         {/* Hero Section */}
         <section className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-32 pb-40 flex-1">
-          {/* H1 */}
           <h1
             className="animate-fade-rise text-5xl sm:text-7xl md:text-8xl font-normal max-w-7xl mx-auto"
             style={{
@@ -78,7 +37,6 @@ export default function Home() {
             </em>
           </h1>
 
-          {/* Subtext */}
           <p
             className="animate-fade-rise-delay mt-8 max-w-xl text-muted-foreground text-base leading-relaxed"
             style={{ fontFamily: "Inter, sans-serif" }}
@@ -88,8 +46,10 @@ export default function Home() {
             inspired work.
           </p>
 
-          {/* CTA button */}
-          <button className="animate-fade-rise-delay-2 liquid-glass rounded-full px-14 py-5 text-base text-foreground mt-12 transition-transform hover:scale-[1.03] cursor-pointer">
+          <button
+            className="animate-fade-rise-delay-2 liquid-glass rounded-full px-14 py-5 text-base text-foreground mt-12 transition-transform hover:scale-[1.03] cursor-pointer"
+            onClick={() => (window.location.href = "/about#contact")}
+          >
             Begin Journey
           </button>
         </section>
