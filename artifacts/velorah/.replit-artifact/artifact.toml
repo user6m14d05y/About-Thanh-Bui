@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Velorah"
+version = "1.0.0"
+id = "artifacts/velorah"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19504
+
+[services.development]
+run = "pnpm --filter @workspace/velorah run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/velorah", "run", "build" ]
+publicDir = "artifacts/velorah/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19504"
+BASE_PATH = "/"
