@@ -1,3 +1,5 @@
+import Background3D from "@/components/Background3D";
+
 export default function Home() {
   const navLinks = [
     { label: "Home", active: true },
@@ -8,19 +10,18 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background">
-      {/* Fullscreen Video Background */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        autoPlay
-        loop
-        muted
-        playsInline
-        src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-mountains-in-cloudy-weather-4809-large.mp4"
-      />
+    <div className="relative min-h-screen w-full overflow-hidden">
+      {/* 3D Animated Background */}
+      <Background3D />
 
-      {/* Subtle dark overlay for text readability */}
-      <div className="absolute inset-0 z-[1] bg-black/30" />
+      {/* Subtle gradient vignette overlay */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,8,20,0.65) 100%)",
+        }}
+      />
 
       {/* Content layer */}
       <div className="relative z-10 flex flex-col min-h-screen">
@@ -78,7 +79,10 @@ export default function Home() {
           </h1>
 
           {/* Subtext */}
-          <p className="animate-fade-rise-delay mt-8 max-w-xl text-muted-foreground text-base leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
+          <p
+            className="animate-fade-rise-delay mt-8 max-w-xl text-muted-foreground text-base leading-relaxed"
+            style={{ fontFamily: "Inter, sans-serif" }}
+          >
             We're designing tools for deep thinkers, bold creators, and quiet
             rebels. Amid the chaos, we build digital spaces for sharp focus and
             inspired work.
