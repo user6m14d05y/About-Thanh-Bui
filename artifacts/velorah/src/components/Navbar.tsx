@@ -19,7 +19,7 @@ export default function Navbar() {
             className="text-3xl tracking-tight text-foreground cursor-pointer"
             style={{ fontFamily: "Instrument Serif, serif" }}
           >
-            Velorah<sup className="text-xs">®</sup>
+            Bong
           </span>
         </Link>
 
