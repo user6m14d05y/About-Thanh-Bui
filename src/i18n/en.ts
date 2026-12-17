@@ -1,0 +1,350 @@
+import { identity } from "@/data/profile";
+import type { Dictionary } from "./types";
+
+export const en: Dictionary = {
+  meta: {
+    title: "Thanh Bui (Bong) — Full-stack Web Developer | Laravel, Node.js, Vue/Nuxt, Docker",
+    description:
+      "Portfolio of Bùi Trọng Thành (Thanh Bui) — Full-stack Web Developer working with Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker, and CI/CD. Seeking a Full-stack / Backend Internship.",
+    ogTitle: "Thanh Bui (Bong) — Full-stack Web Developer",
+    ogDescription:
+      "Full-stack Web Developer: Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker, and CI/CD. Open to Full-stack / Backend Internships.",
+    ogLocale: "en_US",
+  },
+  brand: {
+    name: identity.displayNameEn,
+    nickname: identity.nickname,
+    fullName: identity.fullName,
+    role: identity.role,
+  },
+  nav: {
+    skipToMain: "Skip to main content",
+    mainNavAria: "Main navigation",
+    links: {
+      about: "About",
+      skills: "Tech Stack",
+      projects: "Projects",
+      awards: "Certifications",
+      contact: "Contact",
+    },
+    contactCta: "Contact",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    langGroupAria: "Select language",
+    switchToVi: "Switch to Vietnamese (Tiếng Việt)",
+    switchToEn: "English",
+    themeToLight: "Switch to light mode",
+    themeToDark: "Switch to dark mode",
+    themeLightTitle: "Light mode",
+    themeDarkTitle: "Dark mode",
+  },
+  hero: {
+    summary:
+      "I build web apps end to end — Vue/Nuxt interfaces, Laravel/Express APIs, Docker servers, and CI/CD pipelines shipped to production.",
+    locationLabel: "Location",
+    locationValue: "Đắk Lắk, VN · Remote",
+    goalLabel: "Looking for",
+    goalValue: "Full-stack / Backend Internship",
+    viewProjectsCta: "View projects",
+    contactCta: "Get in touch",
+    diagramTitle: "Architecture of a product I ship",
+    diagramHintDesktop: "Hover or focus each layer to inspect its stack and projects.",
+    diagramHintMobile: "Tap each layer to see which projects use it.",
+    layersAria: "Architecture layers",
+    usedInPrefix: "Used in",
+  },
+  layers: [
+    {
+      id: "ui",
+      name: "Interface",
+      tech: "Vue.js, Nuxt, React, Tailwind CSS",
+      usedIn: ["Tech Blog", "OceanSport", "Ocean Fashion"],
+    },
+    {
+      id: "api",
+      name: "API & Business Logic",
+      tech: "Laravel, Express.js, Node.js, PHP",
+      usedIn: ["Tech Blog", "OceanSport", "Thanh Bui Camera", "TBS Mobile"],
+    },
+    {
+      id: "data",
+      name: "Data & Cache",
+      tech: "MySQL, Redis, MongoDB",
+      usedIn: ["Tech Blog", "OceanSport", "Thanh Bui Camera", "TBS Mobile"],
+    },
+    {
+      id: "infra",
+      name: "Infra & CI/CD",
+      tech: "Docker, Nginx, Caddy, GitHub Actions",
+      usedIn: ["Tech Blog", "OceanSport"],
+    },
+  ],
+  about: {
+    title: "Building both the web app and the server that runs it",
+    p1: "I am Bùi Trọng Thành, a Web Programming student at FPT Polytechnic Tây Nguyên. I write backends in Laravel and Node.js/Express, build frontends with Vue.js, Nuxt, and React, and deploy them with Docker, Nginx/Caddy, and GitHub Actions CI/CD.",
+    p2: "I am looking for a Full-stack or Backend Developer Internship where I can contribute to commercial products alongside an experienced engineering team and apply hands-on DevOps practices to ship faster and more reliably.",
+    portraitAlt: "Portrait of Bùi Trọng Thành",
+    facts: [
+      { label: "Education", value: "FPT Polytechnic Tây Nguyên — Web Programming" },
+      { label: "Location", value: "Đắk Lắk, Vietnam. Open to remote work or relocation." },
+      {
+        label: "Objective",
+        value: "Full-stack / Backend Internship, growing toward Senior Full-stack\u00A0Engineer",
+      },
+    ],
+    emailLabel: "Email",
+  },
+  skills: {
+    title: "Technologies I work with",
+    lead: "From languages and frameworks down to deployment infrastructure used across the projects below.",
+    groups: [
+      { label: "Languages", items: ["JavaScript", "TypeScript", "PHP", "Node.js"] },
+      {
+        label: "Frameworks & Libraries",
+        items: [
+          "Laravel",
+          "Express.js",
+          "React",
+          "Vue.js",
+          "Nuxt",
+          "Flutter",
+          "Tailwind CSS",
+          "Bootstrap",
+        ],
+      },
+      { label: "Databases & Cache", items: ["MySQL", "MongoDB", "Redis"] },
+      {
+        label: "DevOps & Infrastructure",
+        items: ["Docker", "Docker Compose", "WSL Ubuntu", "Nginx", "Caddy"],
+      },
+      {
+        label: "CI/CD & Dev Tools",
+        items: ["GitHub Actions", "Git", "Postman", "VS Code", "aaPanel", "phpMyAdmin", "HeidiSQL"],
+      },
+      {
+        label: "Engineering Practices",
+        items: [
+          "Figma to responsive code",
+          "RESTful APIs",
+          "Project documentation",
+          "Cloudflare Turnstile",
+        ],
+      },
+      {
+        label: "AI Tooling",
+        items: [
+          "ChatGPT",
+          "Claude Code",
+          "OpenAI Codex",
+          "Antigravity",
+          "Google Gemini",
+          "DeepSeek",
+        ],
+      },
+    ],
+  },
+  projects: {
+    title: "Built and deployed projects",
+    lead: "5 real-world web products, one Figma UI/UX design system, and two academic projects at FPT Polytechnic.",
+    designHeading: "UI/UX Design",
+    academicHeading: "Academic Projects",
+    opensNewTab: "(opens in new tab)",
+    techStackAria: (name) => `Technologies used in ${name}`,
+    items: [
+      {
+        id: "tech-blog",
+        name: "Personal Tech Blog",
+        url: "https://thanhbtdev.id.vn/",
+        role: "Full-stack & DevOps",
+        timeline: "07/2026 – 08/2026",
+        status: "Live in production",
+        kind: "production",
+        summary:
+          "Custom-CMS technology blog using server-side rendering for fast load times and top search visibility.",
+        points: [
+          "Engineered a custom database migration engine supporting up, down, and rollback operations.",
+          "Automated CI/CD via GitHub Actions and Docker Compose to deploy server updates on every push.",
+          "Configured Nginx and Caddy reverse proxies with SSL, backed by Redis query caching.",
+          "Ranked #1 on Google Search for its target keyword with a 32.6% CTR and 40+ weekly readers.",
+          "Protected public entry endpoints against spam bots with Cloudflare Turnstile.",
+        ],
+        stack: [
+          "Node.js",
+          "Express.js",
+          "Nuxt",
+          "MySQL",
+          "Redis",
+          "Docker Compose",
+          "Nginx",
+          "Caddy",
+          "GitHub Actions",
+        ],
+      },
+      {
+        id: "oceansport",
+        name: "OceanSport",
+        url: "https://oceansport.pro.vn/",
+        role: "Full-stack",
+        timeline: "05/2026 – 08/2026",
+        status: "Live in production",
+        kind: "production",
+        summary:
+          "Online sportswear store handling ordering flows, automated real-time payments, and user accounts.",
+        points: [
+          "Implemented session and role-based access control with JSON Web Tokens (JWT).",
+          "Integrated a Sepay QR payment gateway via bank APIs to detect incoming transfers and update orders instantly.",
+          "Built a responsive storefront from scratch with Vue.js and Tailwind CSS.",
+          "Standardized API testing in Postman and collaborated under a branch/merge Git workflow.",
+        ],
+        stack: ["Laravel", "Vue.js", "MySQL", "Tailwind CSS", "Docker", "Postman"],
+        image: {
+          src: "/images/project-oceansport.jpg",
+          alt: "OceanSport homepage featuring the 2026 athletic footwear banner and Shop Now CTA",
+        },
+      },
+      {
+        id: "forum-sts",
+        name: "Forum STS",
+        status: "Real-world project",
+        kind: "client",
+        summary:
+          "Medical knowledge community forum featuring categorized articles, Q&A discussions, and job listings.",
+        points: [
+          "Article feed filterable by medical specialty, reading time, and recency.",
+          "Featured authors, trending posts, likes, comments, and bookmarking.",
+        ],
+        stack: [],
+        image: {
+          src: "/images/project-forum-sts.jpg",
+          alt: "Forum STS article feed with specialty navigation, nursing articles, and featured authors",
+        },
+      },
+      {
+        id: "lan-anh-beauty",
+        name: "Lan Anh Beauty",
+        status: "Real-world project",
+        kind: "client",
+        summary:
+          "Spa and skincare website presenting treatment packages with online appointment booking.",
+        points: [
+          "Full-screen editorial hero with instant Book Now action and featured skincare packages.",
+          "Quick-contact bar linking appointment booking, Facebook, Zalo, and TikTok.",
+        ],
+        stack: [],
+        image: {
+          src: "/images/project-lan-anh-beauty.jpg",
+          alt: "Lan Anh Beauty homepage showing a full-bleed spa hero and online appointment CTA",
+        },
+      },
+      {
+        id: "thanh-bui-camera",
+        name: "Thanh Bui Camera",
+        url: "https://ps46198.thanhbui.click",
+        role: "Full-stack",
+        timeline: "In active development",
+        status: "Live demo",
+        kind: "production",
+        summary: "Specialized e-commerce storefront for cameras and professional photography gear.",
+        points: [
+          "Structured Laravel MVC architecture with route protection and optimized SQL queries.",
+          "Catalog mapping covering camera bodies, lenses, accessories, and bundles.",
+          "Responsive layouts tailored for browsing gear across mobile and desktop.",
+        ],
+        stack: ["Laravel", "MySQL", "JavaScript", "HTML5", "CSS3"],
+      },
+      {
+        id: "predator-watch",
+        name: "Predator Watch Store",
+        role: "UI/UX (Figma)",
+        status: "UI/UX Design",
+        kind: "design",
+        summary:
+          "End-to-end Figma UI/UX design system for a watch e-commerce store, from user research to high-fidelity screens.",
+        points: [
+          "Defined user personas, user flows, and wireframes prior to visual design.",
+          "Complete shopping journey: home, catalog, product detail, cart, checkout, and user profile.",
+          "Desktop and mobile (iPhone 14) layouts built on reusable components for buttons, cards, header, and footer.",
+        ],
+        stack: ["Figma"],
+        image: {
+          src: "/images/project-figma-predator-watch.jpg",
+          alt: "Figma file PredatorGroupUI/UX showing desktop and mobile watch store screens, wireframes, user flow, and personas",
+        },
+      },
+      {
+        id: "ocean-fashion",
+        name: "Ocean Fashion",
+        role: "Front-end (team project)",
+        timeline: "11/2025 – 12/2025",
+        status: "Academic project",
+        kind: "academic",
+        summary:
+          "Fashion e-commerce storefront built in a 4-person team following software engineering workflows.",
+        points: [
+          "Translated Figma UI/UX specs into responsive front-end views.",
+          "Implemented product sorting, filtering, and CRUD management screens.",
+          "Coordinated API contracts with back-end teammates and co-authored technical documentation.",
+        ],
+        stack: ["Vue.js", "Laravel", "JavaScript", "Figma", "Git"],
+      },
+      {
+        id: "tbs-mobile",
+        name: "TBS Mobile",
+        role: "Full-stack",
+        timeline: "07/2025 – 08/2025",
+        status: "Academic project",
+        kind: "academic",
+        summary:
+          "Lightweight phone retail storefront built in vanilla PHP to master server-side fundamentals and relational schemas.",
+        points: [
+          "Designed the full MySQL schema and server-side logic from scratch in Core PHP.",
+          "Refactored data-access flows to eliminate duplicate SQL queries.",
+        ],
+        stack: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
+      },
+    ],
+  },
+  awards: {
+    title: "Certifications and achievements",
+    lead: "At BEES TYPE 2025, FPT Polytechnic’s fast-typing competition, I received the Promising Award.",
+    items: [
+      {
+        code: "BEES TYPE 2025",
+        name: "Promising Award — Fast-Typing Competition",
+        issuer: "FPT Polytechnic",
+      },
+      { code: "WEB2064", name: "Advanced JavaScript Programming", issuer: "FPT Polytechnic" },
+      { code: "WEB1023", name: "Website Administration", issuer: "FPT Polytechnic" },
+    ],
+    stagePhotoAlt:
+      "BEES TYPE 2025 award recipients holding First, Third, and Promising Award placards on stage at FPT Polytechnic",
+    groupPhotoAlt:
+      "Contestants and faculty posing for a group photo in front of the BEES TYPE 2025 backdrop",
+  },
+  contact: {
+    title: "Send me a note",
+    lead: "Hiring a Full-stack or Backend intern, or need a website built? Tell me what you have in mind and I will reply by email.",
+    locationLine: "Đắk Lắk, Vietnam. Open to remote work or relocation.",
+    socialsAria: "Social profiles",
+    opensNewTab: "(opens in new tab)",
+    topicLegend: "What can I help with?",
+    topics: ["Internship opportunity", "Build a website", "Project collaboration"],
+    nameLabel: "Your name",
+    namePlaceholder: "Jane Doe…",
+    emailLabel: "Email",
+    emailPlaceholder: "you@company.com…",
+    subjectLabel: "Subject",
+    subjectPlaceholder: "Backend Developer Internship…",
+    messageLabel: "Message",
+    messagePlaceholder: "Share the role or project scope, timeline, and best way to reach you…",
+    submitBtn: "Open Gmail to send",
+    statusSent:
+      "Opened Gmail in a new tab with your message prefilled. Click Send in Gmail to finish.",
+    defaultSubject: "Inquiry from Thanh Bui's portfolio",
+    mailBodyName: "Name",
+    mailBodyEmail: "Email",
+  },
+  footer: {
+    backToTop: "Back to top",
+  },
+};
