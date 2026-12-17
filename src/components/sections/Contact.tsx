@@ -43,7 +43,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div data-reveal="" className="lg:col-span-5">
           <h2 id="contact-title" className="section-title">
             {t.contact.title}
           </h2>
@@ -76,6 +76,8 @@ export default function Contact() {
 
         <form
           onSubmit={onSubmit}
+          data-reveal="frame"
+          style={{ ["--delay" as string]: "100ms" }}
           className="panel grid content-start gap-5 p-6 sm:p-8 lg:col-span-7"
         >
           <fieldset>

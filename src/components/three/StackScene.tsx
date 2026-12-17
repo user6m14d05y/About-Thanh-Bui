@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { ContactShadows, Edges, Html, Line, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { TechIcon } from "@/components/icons/TechIcon";
 import type { LayerId } from "@/data/profile";
 import type { Theme } from "@/hooks/use-theme";
 import type { LayerItem } from "@/i18n/types";
@@ -141,6 +142,7 @@ function Stack({
   const group = useRef<THREE.Group>(null);
   const slabRefs = useRef<(THREE.Group | null)[]>([]);
   const pointer = useRef({ x: 0, y: 0, active: false });
+  const scrollRatio = useRef(0);
   const springs = useRef({
     gap: { x: reduced ? GAP_OPEN : GAP_CLOSED, v: 0 },
     ry: { x: 0, v: 0 },
@@ -179,16 +181,30 @@ function Stack({
       invalidate();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    const onScroll = () => {
+      const h = Math.max(window.innerHeight, 600);
+      const next = THREE.MathUtils.clamp(window.scrollY / h, 0, 1);
+      if (Math.abs(next - scrollRatio.current) > 0.002) {
+        scrollRatio.current = next;
+        invalidate();
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [gl, invalidate, reduced]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 1 / 30);
     const s = springs.current;
     const p = pointer.current;
-    let moving = step(s.gap, GAP_OPEN, 22, 8, dt);
-    moving = step(s.ry, p.active ? p.x * 0.2 : 0, 40, 10, dt) || moving;
-    moving = step(s.rx, p.active ? p.y * 0.07 : 0, 40, 10, dt) || moving;
+    const sr = reduced ? 0 : scrollRatio.current;
+    let moving = step(s.gap, GAP_OPEN - sr * 0.3, 22, 8, dt);
+    moving = step(s.ry, (p.active ? p.x * 0.2 : 0) + sr * 0.18, 40, 10, dt) || moving;
+    moving = step(s.rx, (p.active ? p.y * 0.07 : 0) + sr * 0.05, 40, 10, dt) || moving;
     layers.forEach((l, i) => {
       moving = step(s.lift[i], active === l.id ? 0.16 : 0, 60, 12, dt) || moving;
       const g = slabRefs.current[i];
@@ -285,14 +301,25 @@ function Stack({
                       style={{ background: isActive ? "var(--accent)" : "var(--line-strong)" }}
                     />
                     <span
-                      className="block w-[236px] rounded-[10px] border px-3.5 py-2.5 shadow-[var(--shadow)] backdrop-blur-sm"
+                      className="block w-[248px] rounded-[10px] border px-3.5 py-2.5 shadow-[var(--shadow)] backdrop-blur-sm"
                       style={{
                         background: "color-mix(in srgb, var(--surface) 88%, transparent)",
                         borderColor: isActive ? "var(--accent)" : "var(--line)",
                       }}
                     >
-                      <span className="font-display block text-[15px] font-semibold text-[var(--ink)]">
-                        {l.name}
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="font-display block text-[15px] font-semibold text-[var(--ink)]">
+                          {l.name}
+                        </span>
+                        <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
+                          {l.tech.split(", ").map((techName) => (
+                            <TechIcon
+                              key={techName}
+                              name={techName}
+                              className="h-[13.5px] w-[13.5px] shrink-0"
+                            />
+                          ))}
+                        </span>
                       </span>
                       <span className="mt-0.5 block text-[13px] leading-snug text-[var(--ink-2)]">
                         {l.tech}

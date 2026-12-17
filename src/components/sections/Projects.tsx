@@ -1,3 +1,4 @@
+import { TechChip } from "@/components/icons/TechIcon";
 import type { ProjectKind } from "@/data/profile";
 import { useI18n } from "@/i18n";
 import type { ProjectItem } from "@/i18n/types";
@@ -27,7 +28,11 @@ function Screenshot({ p }: { p: ProjectItem }) {
   if (!p.image) return null;
   const host = p.url ? new URL(p.url).host : p.kind === "design" ? "figma.com" : p.name;
   return (
-    <figure className="mt-6 overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface-2)] shadow-[var(--shadow)]">
+    <figure
+      data-reveal="frame"
+      style={{ ["--delay" as string]: "80ms" }}
+      className="mt-6 overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface-2)] shadow-[var(--shadow)]"
+    >
       <div
         aria-hidden="true"
         className="flex h-8 items-center gap-1.5 border-b border-[var(--line)] px-3"
@@ -64,7 +69,10 @@ function ProjectRow({
   const host = p.url ? new URL(p.url).host : null;
   const hot = highlighted.includes(p.kind);
   return (
-    <article className="grid gap-6 border-t border-[var(--line)] py-10 first:border-t-0 first:pt-2 md:grid-cols-[12rem_1fr] md:gap-10 lg:grid-cols-[14rem_1fr]">
+    <article
+      data-reveal=""
+      className="grid gap-6 border-t border-[var(--line)] py-10 first:border-t-0 first:pt-2 md:grid-cols-[12rem_1fr] md:gap-10 lg:grid-cols-[14rem_1fr]"
+    >
       <div className="grid content-start gap-3 text-[14.5px]">
         {p.timeline ? <p className="font-medium">{p.timeline}</p> : null}
         {p.role ? <p className="text-[var(--ink-2)]">{p.role}</p> : null}
@@ -117,8 +125,8 @@ function ProjectRow({
         {p.stack.length ? (
           <ul className="mt-6 flex flex-wrap gap-2" aria-label={techStackAria(p.name)}>
             {p.stack.map((s) => (
-              <li key={s} className="chip">
-                {s}
+              <li key={s}>
+                <TechChip name={s} />
               </li>
             ))}
           </ul>
@@ -142,7 +150,10 @@ function Group({
   if (!items.length) return null;
   return (
     <>
-      <h3 className="mt-16 text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.02em]">
+      <h3
+        data-reveal=""
+        className="mt-16 text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.02em]"
+      >
         {title}
       </h3>
       <div className="mt-6">
@@ -163,10 +174,12 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
       <div className="wrap">
-        <h2 id="projects-title" className="section-title">
+        <h2 id="projects-title" data-reveal="" className="section-title">
           {t.projects.title}
         </h2>
-        <p className="lead mt-6">{t.projects.lead}</p>
+        <p data-reveal="" style={{ ["--delay" as string]: "80ms" }} className="lead mt-6">
+          {t.projects.lead}
+        </p>
 
         <div className="panel mt-12 px-5 sm:px-8 lg:px-10">
           {shipped.map((p) => (

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { TechIcon } from "@/components/icons/TechIcon";
 import type { LayerId } from "@/data/profile";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTheme } from "@/hooks/use-theme";
@@ -195,7 +196,18 @@ export default function Hero() {
                       borderColor: on ? "var(--accent)" : "var(--line)",
                     }}
                   >
-                    <span className="block text-[14px] font-semibold">{l.name}</span>
+                    <span className="flex items-center justify-between gap-1.5">
+                      <span className="block text-[14px] font-semibold">{l.name}</span>
+                      <span aria-hidden="true" className="flex shrink-0 items-center gap-1">
+                        {l.tech.split(", ").map((techName) => (
+                          <TechIcon
+                            key={techName}
+                            name={techName}
+                            className="h-[12.5px] w-[12.5px] shrink-0"
+                          />
+                        ))}
+                      </span>
+                    </span>
                     <span className="mt-0.5 block text-[12.5px] leading-snug text-[var(--ink-2)]">
                       {on ? `${t.hero.usedInPrefix}: ${l.usedIn.join(", ")}` : l.tech}
                     </span>

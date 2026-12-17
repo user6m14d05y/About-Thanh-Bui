@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
 import LangToggle from "./LangToggle";
@@ -8,6 +8,30 @@ export default function Nav() {
   const { t } = useI18n();
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const updateProgress = () => {
+      raf = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const ids = ["home", ...navIds];
@@ -44,12 +68,18 @@ export default function Nav() {
         {t.nav.skipToMain}
       </a>
       <div
-        className={`border-b border-[var(--line)] ${
+        className={`relative border-b border-[var(--line)] ${
           open
             ? "bg-[var(--bg)]"
             : "bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] backdrop-blur-md"
         }`}
       >
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          style={{ transform: "scaleX(0)" }}
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[var(--accent)]"
+        />
         <nav
           aria-label={t.nav.mainNavAria}
           className="wrap flex h-[var(--nav-h)] items-center justify-between gap-3"

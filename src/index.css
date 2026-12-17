@@ -138,8 +138,9 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0 12px;
+    gap: 0.45rem;
+    min-height: 34px;
+    padding: 0 13px;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -148,6 +149,10 @@
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+    transition: border-color 0.2s ease;
+  }
+  .chip:hover {
+    border-color: var(--line-strong);
   }
 
   .btn {
@@ -231,6 +236,23 @@
   }
 }
 
+/* scroll reveal: only active when JS sets html.reveal-ready */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s var(--ease-out) var(--delay, 0ms),
+    transform 0.65s var(--ease-out) var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+html.reveal-ready [data-reveal="frame"] {
+  transform: translate3d(0, 20px, 0) scale(0.985);
+}
+html.reveal-ready [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 /* still stack: first paint, no-WebGL fallback */
 @keyframes stack-explode {
   from {
@@ -256,5 +278,10 @@
   }
   .still-layer {
     animation: none;
+  }
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
