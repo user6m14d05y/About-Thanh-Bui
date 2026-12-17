@@ -59,5 +59,7 @@ Tài liệu này ghi lại toàn bộ các hạng mục đã thực hiện để
 ## 6. Bảo toàn & Nâng cấp SEO / Accessibility
 
 - Giữ nguyên plugin `seoBuildPlugin` trong `vite.config.ts` để tự động sinh `canonical`, `og:url`, `sitemap.xml` và cập nhật `robots.txt` khi truyền `VITE_SITE_URL`.
-- Cập nhật dữ liệu có cấu trúc Schema.org JSON-LD (`Person` + `ProfilePage`) và nội dung `<noscript>` trong `index.html`.
+- Cập nhật dữ liệu có cấu trúc Schema.org JSON-LD (`Person` + `ProfilePage`), thẻ xác minh Google Search Console (`google-site-verification`) và nội dung `<noscript>` trong `index.html`.
+- Bổ sung bộ logo vector chính thức độc lập (`src/components/icons/TechIcon.tsx` — 0 barrel import) cho toàn bộ 37 ngôn ngữ lập trình, framework, cơ sở dữ liệu, công cụ DevOps/CI-CD và AI hiển thị trên sơ đồ 3D, mục Công nghệ và thẻ Dự án.
+- Bổ sung hệ thống hiệu ứng khi cuộn trang: thanh tiến trình cuộn (`scaleX` GPU) dưới thanh điều hướng, chuyển động nén/xoay nhẹ theo cuộn trên sơ đồ 3D và hiệu ứng trượt mở từng khối (`src/hooks/use-scroll-reveal.ts`, tự tắt hoàn toàn khi bật `prefers-reduced-motion`).
 - Đảm bảo điều hướng bàn phím (`Skip to main content`), nhãn form đầy đủ, menu di động không bị lỗi `backdrop-filter` che khuất và đạt tương phản chuẩn WCAG AA ở cả hai giao diện Sáng/Tối.

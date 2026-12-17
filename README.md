@@ -80,24 +80,26 @@ About-Thanh-Bui/
     │   └── index.tsx                 # I18nProvider, useI18n & đồng bộ DOM/meta theo ngôn ngữ
     ├── hooks/
     │   ├── use-theme.ts              # Quản lý chế độ Sáng / Tối & đồng bộ localStorage
+    │   ├── use-scroll-reveal.ts      # Hiệu ứng xuất hiện mượt khi cuộn trang (tôn trọng reduced-motion)
     │   └── use-reduced-motion.ts     # Phát hiện tùy chọn giảm chuyển động của hệ điều hành
     ├── components/
     │   ├── layout/
-    │   │   ├── Nav.tsx               # Thanh điều hướng cố định, skip-link & menu di động
+    │   │   ├── Nav.tsx               # Thanh điều hướng cố định, thanh tiến trình cuộn, skip-link & menu di động
     │   │   ├── LangToggle.tsx        # Nút chuyển đổi ngôn ngữ VI | EN
     │   │   ├── ThemeToggle.tsx       # Nút chuyển đổi giao diện Sáng / Tối
     │   │   └── Footer.tsx            # Chân trang & nút lên đầu trang
     │   ├── sections/
     │   │   ├── Hero.tsx              # Khung bản vẽ mở đầu + sơ đồ kiến trúc 3D
     │   │   ├── About.tsx             # Giới thiệu, chân dung & thông tin tóm tắt
-    │   │   ├── Skills.tsx            # 7 nhóm kỹ năng kỹ thuật & công cụ
+    │   │   ├── Skills.tsx            # 7 nhóm kỹ năng kỹ thuật & công cụ kèm logo
     │   │   ├── Projects.tsx          # Dự án thực tế (kèm khung ảnh trình duyệt), UI/UX & học tập
     │   │   ├── Awards.tsx            # Giải thưởng BEES TYPE 2025 & chứng chỉ FPT Polytechnic
     │   │   └── Contact.tsx           # Form mở nhanh Gmail soạn thư tới contact@thanhbt.cv
     │   ├── three/
     │   │   └── StackScene.tsx        # Cảnh 3D 4 tầng kiến trúc bằng React Three Fiber
     │   └── icons/
-    │       └── SocialIcon.tsx        # Bộ icon SVG mạng xã hội
+    │       ├── SocialIcon.tsx        # Bộ icon SVG mạng xã hội
+    │       └── TechIcon.tsx          # Bộ logo vector ngôn ngữ lập trình, framework & công cụ DevOps/AI
     ├── pages/
     │   └── Home.tsx                  # Ghép nối các section của trang chủ
     ├── App.tsx                       # Khởi tạo I18nProvider & trang chính
