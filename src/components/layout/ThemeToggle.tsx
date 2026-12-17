@@ -12,11 +12,11 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? t.nav.themeToLight : t.nav.themeToDark}
       title={dark ? t.nav.themeLightTitle : t.nav.themeDarkTitle}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)]"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]"
     >
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

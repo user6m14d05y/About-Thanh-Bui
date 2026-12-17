@@ -6,13 +6,8 @@ import Contact from "@/components/sections/Contact";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import { useI18n } from "@/i18n";
 
 export default function Home() {
-  const { locale } = useI18n();
-  useScrollReveal(locale);
-
   return (
     <>
       <Nav />

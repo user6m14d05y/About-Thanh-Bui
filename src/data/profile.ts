@@ -1,17 +1,30 @@
 /**
- * Language-independent profile constants & shared types.
+ * Language-independent profile constants & shared types for thanhbt.cv.
  * Localized copy lives in `src/i18n/vi.ts` and `src/i18n/en.ts`.
  */
 
+export const SITE_DOMAIN = "thanhbt.cv";
+export const SITE_URL = "https://thanhbt.cv";
 export const EMAIL = "contact@thanhbt.cv";
 export const GITHUB = "https://github.com/user6m14d05y";
 
 export const identity = {
-  displayName: "Thành Bùi",
-  displayNameEn: "Thanh Bui",
-  nickname: "Bong",
+  handle: "thanhbt",
+  domain: SITE_DOMAIN,
   fullName: "Bùi Trọng Thành",
+  fullNameAscii: "Bui Trong Thanh",
   role: "Full-stack Web Developer",
+} as const;
+
+export const cvFiles = {
+  vi: {
+    href: "/thanhbt-cv-vi.pdf",
+    filename: "thanhbt-Bui-Trong-Thanh-CV-VI.pdf",
+  },
+  en: {
+    href: "/thanhbt-cv-en.pdf",
+    filename: "thanhbt-Bui-Trong-Thanh-CV-EN.pdf",
+  },
 } as const;
 
 export const navIds = ["about", "skills", "projects", "awards", "contact"] as const;

@@ -11,8 +11,11 @@ export type LayerItem = {
 
 export type SkillGroup = {
   label: string;
+  summary: string;
   items: string[];
 };
+
+export type ProjectMockKind = "tech-blog" | "camera-store";
 
 export type ProjectItem = {
   id: string;
@@ -26,12 +29,18 @@ export type ProjectItem = {
   points: string[];
   stack: string[];
   image?: { src: string; alt: string };
+  mock?: ProjectMockKind;
 };
 
 export type CertificationItem = {
   code: string;
   name: string;
   issuer: string;
+};
+
+export type MetricItem = {
+  value: string;
+  label: string;
 };
 
 export type Dictionary = {
@@ -43,10 +52,17 @@ export type Dictionary = {
     ogLocale: string;
   };
   brand: {
-    name: string;
-    nickname: string;
+    handle: string;
+    domain: string;
     fullName: string;
     role: string;
+  };
+  cv: {
+    href: string;
+    filename: string;
+    shortLabel: string;
+    downloadCta: string;
+    cardNote: string;
   };
   nav: {
     skipToMain: string;
@@ -64,16 +80,14 @@ export type Dictionary = {
     themeDarkTitle: string;
   };
   hero: {
+    statusBadge: string;
+    headline: string;
+    introPrefix: string;
     summary: string;
-    locationLabel: string;
-    locationValue: string;
-    goalLabel: string;
-    goalValue: string;
+    facts: { label: string; value: string }[];
     viewProjectsCta: string;
-    contactCta: string;
     diagramTitle: string;
-    diagramHintDesktop: string;
-    diagramHintMobile: string;
+    diagramHint: string;
     layersAria: string;
     usedInPrefix: string;
   };
@@ -83,7 +97,9 @@ export type Dictionary = {
     p1: string;
     p2: string;
     portraitAlt: string;
+    metrics: MetricItem[];
     facts: { label: string; value: string }[];
+    websiteLabel: string;
     emailLabel: string;
   };
   skills: {
@@ -94,10 +110,31 @@ export type Dictionary = {
   projects: {
     title: string;
     lead: string;
-    designHeading: string;
+    filterAria: string;
+    filters: {
+      all: string;
+      shipped: string;
+      design: string;
+      academic: string;
+    };
+    visitLiveCta: string;
     academicHeading: string;
     opensNewTab: string;
     techStackAria: (projectName: string) => string;
+    mocks: {
+      techBlogAria: string;
+      techBlogTag: string;
+      techBlogHeadline: string;
+      techBlogMetric1: string;
+      techBlogMetric2: string;
+      techBlogMigration: string;
+      techBlogPipeline: string;
+      cameraAria: string;
+      cameraTag: string;
+      cameraHeadline: string;
+      cameraCategories: string[];
+      cameraItems: { name: string; spec: string; badge: string }[];
+    };
     items: ProjectItem[];
   };
   awards: {
@@ -111,6 +148,10 @@ export type Dictionary = {
     title: string;
     lead: string;
     locationLine: string;
+    directEmailLabel: string;
+    copyEmailBtn: string;
+    copiedEmailLabel: string;
+    mailtoFallbackBtn: string;
     socialsAria: string;
     opensNewTab: string;
     topicLegend: string;
@@ -123,13 +164,24 @@ export type Dictionary = {
     subjectPlaceholder: string;
     messageLabel: string;
     messagePlaceholder: string;
+    errors: {
+      nameRequired: string;
+      emailInvalid: string;
+      messageRequired: string;
+      summary: (count: number) => string;
+    };
     submitBtn: string;
+    replyTimeNote: string;
     statusSent: string;
     defaultSubject: string;
     mailBodyName: string;
     mailBodyEmail: string;
   };
   footer: {
+    tagline: string;
+    navHeading: string;
+    resourcesHeading: string;
+    trademarkNote: string;
     backToTop: string;
   };
 };

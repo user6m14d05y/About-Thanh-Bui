@@ -44,7 +44,7 @@ Module `seoBuildPlugin()` là Vite plugin chạy trong quá trình dev/build và
 
 ## 4. Structured Data, Hiệu năng 3D & Accessibility
 
-- **JSON-LD (`@graph`)**: Khai báo thực thể `Person` (`Thành Bùi` / `Bùi Trọng Thành` / `Bong`, `mailto:contact@thanhbt.cv`, khu vực `Đắk Lắk`, `FPT Polytechnic Tây Nguyên`, 18 công nghệ trọng tâm, 5 liên kết `sameAs`) và `ProfilePage`.
+- **JSON-LD (`@graph`)**: Khai báo thực thể `Person` (`Bùi Trọng Thành`, `alternateName: ["thanhbt"]`, `url: "https://thanhbt.cv/"`, `mailto:contact@thanhbt.cv`, khu vực `Đắk Lắk`, `FPT Polytechnic Tây Nguyên`, 18 công nghệ trọng tâm, 5 liên kết `sameAs`) và `ProfilePage`.
 - **Fallback `<noscript>`**: Cung cấp đầy đủ bản tóm tắt giới thiệu, danh sách 8 dự án và email `contact@thanhbt.cv` cho trình thu thập không chạy JavaScript.
 - **Trợ năng & Hiệu năng**:
   - Skip-link xuất hiện ngay ở lần nhấn `Tab` đầu tiên; menu di động quản lý `aria-expanded`, khóa cuộn nền và hỗ trợ đóng bằng phím `Escape`.

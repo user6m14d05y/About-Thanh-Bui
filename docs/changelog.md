@@ -63,3 +63,18 @@ Tài liệu này ghi lại toàn bộ các hạng mục đã thực hiện để
 - Bổ sung bộ logo vector chính thức độc lập (`src/components/icons/TechIcon.tsx` — 0 barrel import) cho toàn bộ 37 ngôn ngữ lập trình, framework, cơ sở dữ liệu, công cụ DevOps/CI-CD và AI hiển thị trên sơ đồ 3D, mục Công nghệ và thẻ Dự án.
 - Bổ sung hệ thống hiệu ứng khi cuộn trang: thanh tiến trình cuộn (`scaleX` GPU) dưới thanh điều hướng, chuyển động nén/xoay nhẹ theo cuộn trên sơ đồ 3D và hiệu ứng trượt mở từng khối (`src/hooks/use-scroll-reveal.ts`, tự tắt hoàn toàn khi bật `prefers-reduced-motion`).
 - Đảm bảo điều hướng bàn phím (`Skip to main content`), nhãn form đầy đủ, menu di động không bị lỗi `backdrop-filter` che khuất và đạt tương phản chuẩn WCAG AA ở cả hai giao diện Sáng/Tối.
+
+---
+
+## 7. Nâng cấp Giao diện `thanhbt.cv`, Đổi thương hiệu `thanhbt` & Bổ sung Tải CV PDF
+
+- **Chuyển đổi thương hiệu sang `thanhbt` (`thanhbt.cv`)**: Loại bỏ hoàn toàn tên cũ `Thành Bùi (Bong)` trên thanh điều hướng, Hero, Footer, `<title>`, Open Graph, JSON-LD và tài liệu; sử dụng thương hiệu chính `thanhbt` (`thanhbt.cv`) kết hợp họ tên đầy đủ `Bùi Trọng Thành` ở phần giới thiệu và SEO.
+- **Tái thiết kế giao diện theo chuẩn _Precision Software Sheet_ (`taste-skill`)**:
+  - Đồng bộ trục lề trái/phải tuyệt đối (`.wrap`) xuyên suốt `Nav`, `Hero`, `About`, `Skills`, `Projects`, `Awards`, `Contact` và `Footer`.
+  - Tối ưu sơ đồ 3D 4 tầng kiến trúc với bộ thẻ chọn tầng trực tiếp trên khung bản vẽ ở mọi kích thước màn hình (`1440px` đến `320px`).
+  - Bổ sung bộ lọc dự án theo nhóm cùng khung giao diện trực tiếp (`app-frame`) cho `Tech Blog` và `thanhbt Camera`, hiệu ứng nhấc thẻ `-2px` và phóng ảnh nhẹ `1.025` trong khung.
+  - Bổ sung kiểm tra biểu mẫu inline chuẩn trợ năng (`aria-invalid`, `aria-describedby`), nút sao chép nhanh `contact@thanhbt.cv` và nút dự phòng `mailto:`.
+- **Tạo mới CV PDF A4 song ngữ & Ảnh Open Graph**:
+  - Xuất bản hai file CV PDF chuẩn 1 trang A4 (`public/thanhbt-cv-vi.pdf` và `public/thanhbt-cv-en.pdf`, ẩn SĐT cá nhân) tự động khớp theo ngôn ngữ `VI`/`EN` đang chọn trên giao diện.
+  - Tạo mới `public/opengraph.jpg` (`1200×630`) đồng bộ thương hiệu `thanhbt.cv` thay thế ảnh mẫu cũ.
+- **Cấu hình mặc định tên miền `https://thanhbt.cv` khi build**: `vite.config.ts` tự động sinh `canonical`, `og:url`, `sitemap.xml` và `robots.txt` cho `https://thanhbt.cv` ngay khi chạy `pnpm run build`.

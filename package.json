@@ -1,9 +1,9 @@
 {
-  "name": "about-thanh-bui",
-  "version": "1.0.0",
+  "name": "thanhbt-cv",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Personal portfolio of Bùi Trọng Thành (Thành Bùi / Bong) — Full-stack Web Developer",
+  "description": "Personal portfolio of Bùi Trọng Thành (thanhbt.cv) — Full-stack Web Developer",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.json --noEmit && vite build",

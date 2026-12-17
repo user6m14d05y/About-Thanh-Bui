@@ -3,13 +3,24 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import fs from "fs";
 
+const DEFAULT_SITE_URL = "https://thanhbt.cv";
+
 function seoBuildPlugin(): Plugin {
   const rawSiteUrl = process.env.VITE_SITE_URL?.trim();
-  const siteUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, "") : "";
+  let isBuild = false;
+
+  const resolveSiteUrl = () => {
+    const candidate = rawSiteUrl || (isBuild ? DEFAULT_SITE_URL : "");
+    return candidate ? candidate.replace(/\/+$/, "") : "";
+  };
 
   return {
     name: "portfolio-seo-build",
+    configResolved(config) {
+      isBuild = config.command === "build";
+    },
     transformIndexHtml(html) {
+      const siteUrl = resolveSiteUrl();
       if (!siteUrl) return html;
       return html
         .replace(
@@ -24,6 +35,7 @@ function seoBuildPlugin(): Plugin {
         .replaceAll('"@id": "#person"', `"@id": "${siteUrl}/#person"`);
     },
     writeBundle(options) {
+      const siteUrl = resolveSiteUrl();
       if (!siteUrl || !options.dir) return;
       const today = new Date().toISOString().split("T")[0];
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

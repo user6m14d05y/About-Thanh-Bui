@@ -13,7 +13,7 @@ export default function LangToggle() {
       role="group"
       aria-label={t.nav.langGroupAria}
       translate="no"
-      className="inline-flex h-9 shrink-0 items-center rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5 sm:h-10"
+      className="inline-flex h-11 shrink-0 items-center rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] p-1"
     >
       {OPTIONS.map((opt) => {
         const active = locale === opt.code;
@@ -25,7 +25,7 @@ export default function LangToggle() {
             aria-pressed={active}
             aria-label={ariaLabel}
             onClick={() => setLocale(opt.code)}
-            className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.02em] transition-colors sm:h-[34px] sm:min-w-[34px] sm:px-2.5 sm:text-[12.5px] ${
+            className={`inline-flex h-full min-w-[30px] items-center justify-center rounded-[5px] px-2 text-[12.5px] font-semibold tracking-[0.01em] transition-colors sm:min-w-[34px] sm:px-2.5 ${
               active
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--ink-2)] hover:text-[var(--ink)]"
