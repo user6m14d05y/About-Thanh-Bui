@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thành Bùi (Bong) — Full-stack Web Developer | Laravel, Node.js, Vue/Nuxt, Docker</title>
+    <meta
+      name="description"
+      content="Portfolio của Bùi Trọng Thành (Thành Bùi) — lập trình viên Full-stack: Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker và CI/CD. Đang tìm vị trí thực tập Full-stack / Backend."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Thành Bùi (Bùi Trọng Thành)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)" />
+
+    <!-- Apply the saved or OS theme & locale before first paint (no flash) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved
+            ? saved === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var root = document.documentElement;
+          if (dark) root.classList.add("dark");
+          root.style.colorScheme = dark ? "dark" : "light";
+          var qLang = new URLSearchParams(window.location.search).get("lang");
+          var lang = qLang === "en" || qLang === "vi" ? qLang : localStorage.getItem("lang");
+          if (lang === "en" || lang === "vi") root.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Thành Bùi (Bong)" />
+    <meta property="og:title" content="Thành Bùi (Bong) — Full-stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Lập trình viên Full-stack: Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker và CI/CD. Đang tìm vị trí thực tập Full-stack / Backend."
+    />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:image:alt" content="Thành Bùi (Bong) — Full-stack Web Developer Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Thành Bùi (Bong) — Full-stack Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Lập trình viên Full-stack: Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker và CI/CD."
+    />
+    <meta name="twitter:image" content="/opengraph.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/Archivo-400-vietnamese.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Archivo-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#person",
+            "name": "Thành Bùi",
+            "alternateName": ["Bùi Trọng Thành", "Bong"],
+            "jobTitle": "Full-stack Web Developer",
+            "description": "Lập trình viên Full-stack: Laravel, Node.js/Express, Vue/Nuxt, React, MySQL, Redis, Docker, Nginx, Caddy và CI/CD với GitHub Actions.",
+            "email": "mailto:contact@thanhbt.cv",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Đắk Lắk",
+              "addressCountry": "VN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "FPT Polytechnic Tây Nguyên"
+            },
+            "knowsAbout": [
+              "JavaScript",
+              "TypeScript",
+              "PHP",
+              "Node.js",
+              "Laravel",
+              "Express.js",
+              "React",
+              "Vue.js",
+              "Nuxt",
+              "Tailwind CSS",
+              "MySQL",
+              "MongoDB",
+              "Redis",
+              "Docker",
+              "Nginx",
+              "Caddy",
+              "GitHub Actions",
+              "RESTful API"
+            ],
+            "sameAs": [
+              "https://github.com/user6m14d05y",
+              "https://www.linkedin.com/in/user6m14d05y/",
+              "https://www.facebook.com/05.thanh/",
+              "https://www.instagram.com/05_thanh/",
+              "https://www.tiktok.com/@user6m14d05y"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "name": "Thành Bùi (Bong) — Full-stack Web Developer",
+            "inLanguage": "vi",
+            "mainEntity": {
+              "@id": "#person"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Thành Bùi (Bong) — Full-stack Web Developer</h1>
+        <p>
+          Mình là Bùi Trọng Thành, sinh viên Lập trình Web tại FPT Polytechnic Tây Nguyên. Mình làm
+          back-end với Laravel và Node.js/Express, giao diện với Vue.js, Nuxt và React, triển khai
+          bằng Docker, Nginx/Caddy và CI/CD GitHub Actions. Đang tìm vị trí thực tập Full-stack /
+          Backend.
+        </p>
+        <h2>Dự án</h2>
+        <ul>
+          <li>
+            <a href="https://thanhbtdev.id.vn/">Tech Blog cá nhân</a> — Node.js, Express, Nuxt,
+            MySQL, Redis, Docker, CI/CD
+          </li>
+          <li>
+            <a href="https://oceansport.pro.vn/">OceanSport</a> — Laravel, Vue.js, MySQL, thanh toán
+            QR Sepay
+          </li>
+          <li><a href="https://ps46198.thanhbui.click">Thanh Bui Camera</a> — Laravel, MySQL</li>
+          <li>Forum STS — diễn đàn kiến thức y khoa</li>
+          <li>Lan Anh Beauty — website spa, đặt lịch trực tuyến</li>
+          <li>Website đồng hồ Predator — thiết kế UI/UX trên Figma</li>
+          <li>Ocean Fashion — Vue.js, Laravel (dự án nhóm)</li>
+          <li>TBS Mobile — Core PHP, MySQL</li>
+        </ul>
+        <h2>Liên hệ</h2>
+        <p>
+          Email: <a href="mailto:contact@thanhbt.cv">contact@thanhbt.cv</a> — Đắk Lắk, Việt Nam
+          (nhận remote).
+          <a href="https://github.com/user6m14d05y">GitHub</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
