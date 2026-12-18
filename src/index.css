@@ -567,6 +567,35 @@
   animation: hub-flow 3.2s linear infinite;
 }
 
+@keyframes proj-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.proj-fade {
+  animation: proj-fade 0.36s var(--ease-out) both;
+}
+
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.dot-fill {
+  transform-origin: left center;
+  animation: dot-fill 4.2s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -584,7 +613,9 @@
   }
   .word-rise,
   .hero-enter,
-  .hub-pulse {
+  .hub-pulse,
+  .proj-fade,
+  .dot-fill {
     animation: none;
   }
   .btn-ink:hover,

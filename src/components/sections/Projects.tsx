@@ -1,164 +1,89 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TechIcon } from "@/components/icons/TechIcon";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useI18n } from "@/i18n";
 import type { ProjectItem } from "@/i18n/types";
 
-type FilterKey = "all" | "shipped" | "design" | "academic";
-
-const AUTO_INTERVAL_MS = 4600;
-
-function ExternalArrow() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-    >
-      <path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" />
-    </svg>
-  );
-}
+const AUTO_INTERVAL_MS = 4200;
 
 function cleanHost(url: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-function ProjectStageVisual({ item, locale }: { item: ProjectItem; locale: string }) {
+function FramelessVisual({ item }: { item: ProjectItem }) {
   if (item.image) {
     return (
-      <div className="relative flex h-full min-h-[260px] w-full flex-col justify-end overflow-hidden bg-[var(--bg-elev)] p-3 sm:min-h-[410px] sm:p-6">
-        <div className="mx-auto w-full max-w-[820px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] shadow-[0_22px_50px_-22px_rgba(0,0,0,0.38)]">
-          <div className="flex h-9 items-center gap-2 border-b border-[var(--line)] px-3.5">
-            <span className="flex gap-1.5" aria-hidden="true">
-              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-            </span>
-            <span className="ml-1 truncate font-mono text-[12px] text-[var(--muted)]">
-              {item.url ? cleanHost(item.url) : item.name}
-            </span>
-            <span className="ml-auto rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
-              {item.status}
-            </span>
-          </div>
-          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--bg-elev)]">
-            <img
-              src={item.image.src}
-              alt={item.image.alt}
-              loading="lazy"
-              decoding="async"
-              width={1280}
-              height={800}
-              className="block h-full w-full object-cover object-top"
-            />
-          </div>
-        </div>
-      </div>
+      <img
+        src={item.image.src}
+        alt={item.image.alt}
+        loading="lazy"
+        decoding="async"
+        width={1280}
+        height={800}
+        className="aspect-[16/9] w-full rounded-[18px] object-cover object-top shadow-[0_24px_56px_-24px_rgba(15,15,14,0.3)]"
+      />
     );
   }
 
   if (item.id === "tech-blog") {
     return (
-      <div className="relative flex h-full min-h-[260px] w-full items-center justify-center bg-[var(--bg-elev)] p-4 sm:min-h-[410px] sm:p-8">
-        <div className="w-full max-w-[680px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] shadow-[0_22px_50px_-22px_rgba(0,0,0,0.34)]">
-          <div className="flex min-h-[40px] items-center justify-between gap-2 border-b border-[var(--line)] px-3.5 py-2 sm:px-4">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="flex shrink-0 gap-1.5" aria-hidden="true">
-                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-              </span>
-              <span className="ml-1 truncate font-mono text-[12px] font-medium text-[var(--ink)] sm:text-[12.5px]">
-                thanhbtdev.id.vn
-              </span>
-            </div>
-            <span className="shrink-0 rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
-              #1 Google · 32.6% CTR
-            </span>
+      <div className="flex aspect-[16/9] w-full flex-col justify-between rounded-[18px] bg-[#0e1013] p-5 text-[#f2f2ef] shadow-[0_24px_56px_-24px_rgba(15,15,14,0.34)] sm:p-9">
+        <div className="flex items-center justify-between gap-2 font-mono text-[12px] text-[#8f9198]">
+          <span>thanhbtdev.id.vn</span>
+          <span className="text-[#4ade9b]">#1 Google · 32.6% CTR</span>
+        </div>
+
+        <div className="my-auto space-y-2 font-mono text-[12px] sm:space-y-2.5 sm:text-[13.5px]">
+          <div className="text-[#8f9198]">
+            ~/thanhbt/blog <span className="text-[#4ade9b]">$</span>{" "}
+            <span className="text-[#f2f2ef]">pnpm db:migrate --up</span>
           </div>
-          <div className="space-y-2 p-4 font-mono text-[12.5px] leading-[1.65] sm:p-5 sm:text-[13px]">
-            <div className="text-[var(--muted)]">
-              ~/thanhbt/blog <span className="text-[var(--accent)]">$</span>{" "}
-              <span className="font-medium text-[var(--ink)]">pnpm db:migrate --up</span>
-            </div>
-            <div className="grid gap-1.5 pt-1">
-              {[
-                ["01_posts_ssr.ts", "SSR schema & slugs", "38ms"],
-                ["02_redis_cache.ts", "TTL 300s query cache", "19ms"],
-                ["03_sitemap_seo.ts", "Search Console indexed", "64ms"],
-                ["04_turnstile.ts", "Bot shield verified", "27ms"],
-              ].map(([file, desc, ms]) => (
-                <div
-                  key={file}
-                  className="flex items-center justify-between gap-3 rounded-[8px] bg-[var(--bg-elev)] px-3 py-1.5"
-                >
-                  <span className="flex items-center gap-2 font-medium text-[var(--ink)]">
-                    <span className="text-[var(--accent)]">✓</span>
-                    <span>{file}</span>
-                  </span>
-                  <span className="hidden text-[var(--muted)] sm:inline">{desc}</span>
-                  <span className="tabular text-[var(--muted)]">{ms}</span>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[12px]">
-              <span className="font-medium text-[var(--accent)]">
-                ● Ready — Docker Compose + Caddy TLS online
+          {[
+            ["01_posts_ssr.ts", "38ms"],
+            ["02_redis_cache.ts", "19ms"],
+            ["03_sitemap_seo.ts", "64ms"],
+            ["04_turnstile.ts", "27ms"],
+          ].map(([file, ms]) => (
+            <div key={file} className="flex items-center justify-between text-[#d4d6dc]">
+              <span>
+                <span className="mr-2 text-[#4ade9b]">✓</span>
+                {file}
               </span>
-              <span className="text-[var(--muted)]">rollback-safe</span>
+              <span className="tabular text-[#8f9198]">{ms}</span>
             </div>
-          </div>
+          ))}
+        </div>
+
+        <div className="font-mono text-[11.5px] text-[#4ade9b]">
+          ● SSR + Redis + Docker Compose online
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-full min-h-[260px] w-full items-center justify-center bg-[var(--bg-elev)] p-4 sm:min-h-[410px] sm:p-8">
-      <div className="w-full max-w-[680px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] p-5 shadow-[0_22px_50px_-22px_rgba(0,0,0,0.32)] sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3.5">
-          <div className="flex items-center gap-2 font-mono text-[12.5px]">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-            <span className="font-medium text-[var(--ink)]">
-              {item.url ? cleanHost(item.url) : item.name}
-            </span>
-          </div>
-          <span className="font-mono text-[11.5px] text-[var(--muted)]">
-            {item.role} {item.timeline ? `· ${item.timeline}` : ""}
-          </span>
-        </div>
+    <div className="flex aspect-[16/9] w-full flex-col justify-between rounded-[18px] bg-[#111317] p-5 text-[#f2f2ef] shadow-[0_24px_56px_-24px_rgba(15,15,14,0.32)] sm:p-9">
+      <div className="flex items-center justify-between gap-2 font-mono text-[12px] text-[#8f9198]">
+        <span>{item.url ? cleanHost(item.url) : item.status}</span>
+        <span>{item.timeline ?? item.role}</span>
+      </div>
 
-        <div className="mt-4 space-y-2.5">
-          {item.points.map((pt) => (
-            <div
-              key={pt}
-              className="flex items-start gap-2.5 rounded-[10px] bg-[var(--bg-elev)] px-3.5 py-2.5 text-[14px] leading-[1.55] text-[var(--ink)]"
-            >
-              <span className="mt-0.5 font-mono text-[var(--accent)]">→</span>
-              <span>{pt}</span>
-            </div>
-          ))}
-        </div>
+      <div className="my-auto max-w-[44ch]">
+        <p className="m-0 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.03em] text-[#f2f2ef]">
+          {item.name}
+        </p>
+        <p className="m-0 mt-2.5 text-[13.5px] leading-[1.6] text-[#a6a9b2] sm:text-[15px]">
+          {item.points[0] ?? item.summary}
+        </p>
+      </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-2">
-          <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-[var(--muted)]">
-            {locale === "vi" ? "Kiến trúc công nghệ" : "Core stack"}
+      <div className="flex flex-wrap items-center gap-4 font-mono text-[12px] text-[#c9ccd4]">
+        {item.stack.map((tech) => (
+          <span key={tech} className="inline-flex items-center gap-1.5">
+            <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+            <span>{tech}</span>
           </span>
-          <div className="flex flex-wrap gap-1.5">
-            {item.stack.map((tech) => (
-              <span key={tech} className="chip">
-                <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
-                <span>{tech}</span>
-              </span>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -167,258 +92,162 @@ function ProjectStageVisual({ item, locale }: { item: ProjectItem; locale: strin
 export default function Projects() {
   const { t, locale } = useI18n();
   const reduced = useReducedMotion();
-  const [filter, setFilter] = useState<FilterKey>("all");
+  const items = t.projects.items;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
 
-  const visible = t.projects.items.filter((item) => {
-    if (filter === "all") return true;
-    if (filter === "shipped") return item.kind === "production" || item.kind === "client";
-    if (filter === "design") return item.kind === "design";
-    return item.kind === "academic";
-  });
-
-  const safeIndex = visible.length > 0 ? index % visible.length : 0;
-  const current = visible[safeIndex] ?? visible[0];
+  const safeIndex = index % items.length;
+  const current = items[safeIndex];
 
   const goNext = useCallback(() => {
-    if (visible.length <= 1) return;
-    setIndex((prev) => (prev + 1) % visible.length);
-  }, [visible.length]);
+    setIndex((prev) => (prev + 1) % items.length);
+  }, [items.length]);
 
   const goPrev = useCallback(() => {
-    if (visible.length <= 1) return;
-    setIndex((prev) => (prev - 1 + visible.length) % visible.length);
-  }, [visible.length]);
+    setIndex((prev) => (prev - 1 + items.length) % items.length);
+  }, [items.length]);
 
-  const isAutoRunning = !reduced && !paused && !hovering && visible.length > 1;
-
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const activeBtn = rail.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
-    if (activeBtn) {
-      const targetLeft = activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.offsetWidth / 2;
-      rail.scrollTo({
-        left: Math.max(0, targetLeft),
-        behavior: reduced ? "auto" : "smooth",
-      });
-    }
-  }, [safeIndex, filter, reduced]);
+  const isAutoRunning = !reduced && !hovering && items.length > 1;
 
   useEffect(() => {
-    const bar = progressRef.current;
-    if (!isAutoRunning) {
-      if (bar) bar.style.transform = "scaleX(0)";
-      return;
-    }
-
-    let rafId = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const ratio = Math.min(1, elapsed / AUTO_INTERVAL_MS);
-      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      if (elapsed >= AUTO_INTERVAL_MS) {
-        goNext();
-        return;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [isAutoRunning, safeIndex, filter, goNext]);
-
-  const filterTabs: { key: FilterKey; label: string }[] = [
-    { key: "all", label: t.projects.filters.all },
-    { key: "shipped", label: t.projects.filters.shipped },
-    { key: "design", label: t.projects.filters.design },
-    { key: "academic", label: t.projects.filters.academic },
-  ];
+    if (!isAutoRunning) return;
+    const timer = window.setTimeout(goNext, AUTO_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [isAutoRunning, safeIndex, goNext]);
 
   return (
     <section id="projects" className="section section-rule">
       <div className="wrap">
-        {/* Concise Header + Category Filter */}
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        {/* Minimal Open Header Row */}
+        <div className="mx-auto flex max-w-[860px] items-end justify-between gap-4">
           <div>
             <div className="eyebrow">
               <span>01</span>
               <span aria-hidden="true">·</span>
               <span>{locale === "vi" ? "DỰ ÁN" : "PROJECTS"}</span>
             </div>
-            <h2 className="section-heading mt-2.5">{t.projects.heading}</h2>
-            <p className="section-sub">{t.projects.headingMuted}</p>
+            <h2 className="section-heading mt-2">{t.projects.heading}</h2>
           </div>
 
-          <div role="group" aria-label={t.projects.filterAria} className="seg self-start">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                aria-pressed={filter === tab.key}
-                onClick={() => {
-                  setFilter(tab.key);
-                  setIndex(0);
-                }}
-                className="seg__btn"
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="flex items-center gap-3 pb-1 font-mono text-[13px] text-[var(--muted)]">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={locale === "vi" ? "Dự án trước" : "Previous project"}
+              className="px-1.5 py-1 text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+            >
+              ←
+            </button>
+            <span className="tabular text-[var(--ink)]">
+              {String(safeIndex + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={locale === "vi" ? "Dự án tiếp theo" : "Next project"}
+              className="px-1.5 py-1 text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+            >
+              →
+            </button>
           </div>
         </div>
 
-        {/* Single-Column (1 col) Auto-Advancing Project Showcase */}
-        {current ? (
-          <div
-            onMouseEnter={() => setHovering(true)}
-            onMouseLeave={() => setHovering(false)}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--card)] shadow-sm"
-          >
-            {/* Top Progress Line */}
-            <div className="relative h-[2.5px] w-full bg-[var(--line)]">
-              <span
-                ref={progressRef}
-                aria-hidden="true"
-                style={{ transform: "scaleX(0)" }}
-                className="block h-full w-full origin-left bg-[var(--accent)]"
-              />
-            </div>
+        {/* Stable hover container + Frameless Single-Column Project Slide */}
+        <div
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          className="mx-auto mt-6 max-w-[860px]"
+        >
+          <article key={current.id} data-testid="active-project-slide" className="proj-fade">
+            <FramelessVisual item={current} />
 
-            {/* Project Selector Rail & Playback Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-4 py-3 sm:px-6">
-              <div
-                ref={railRef}
-                className="relative flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                <span className="mr-1.5 shrink-0 font-mono text-[12.5px] font-medium tabular text-[var(--muted)]">
-                  {String(safeIndex + 1).padStart(2, "0")}/{String(visible.length).padStart(2, "0")}
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-[22px] font-medium tracking-[-0.028em] text-[var(--ink)] sm:text-[26px]">
+                  {current.name}
+                </h3>
+                <span className="font-mono text-[12.5px] text-[var(--muted)]">
+                  {current.role}
+                  {current.timeline ? ` · ${current.timeline}` : ""}
                 </span>
-                {visible.map((proj, idx) => {
-                  const active = idx === safeIndex;
-                  return (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setIndex(idx)}
-                      className={`shrink-0 rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
-                        active
-                          ? "bg-[var(--action)] text-[var(--action-ink)]"
-                          : "text-[var(--muted)] hover:bg-[var(--bg-elev)] hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      {proj.name}
-                    </button>
-                  );
-                })}
               </div>
 
-              {visible.length > 1 ? (
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setPaused((p) => !p)}
-                    aria-pressed={paused}
-                    aria-label={
-                      paused
-                        ? locale === "vi"
-                          ? "Tiếp tục tự động chuyển dự án"
-                          : "Resume project autoplay"
-                        : locale === "vi"
-                          ? "Tạm dừng tự động chuyển dự án"
-                          : "Pause project autoplay"
-                    }
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
-                  >
-                    {paused ? (
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                        <path d="M5.2 3.6v8.8c0 .6.66.98 1.18.65l6.5-4.4a.78.78 0 0 0 0-1.3L6.38 2.95c-.52-.33-1.18.05-1.18.65Z" />
-                      </svg>
-                    ) : (
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                        <rect x="4.2" y="3.2" width="2.7" height="9.6" rx="0.8" />
-                        <rect x="9.1" y="3.2" width="2.7" height="9.6" rx="0.8" />
-                      </svg>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label={locale === "vi" ? "Dự án trước" : "Previous project"}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label={locale === "vi" ? "Dự án tiếp theo" : "Next project"}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
-                  >
-                    →
-                  </button>
-                </div>
-              ) : null}
+              {current.url ? (
+                <a
+                  href={current.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${current.name} — ${cleanHost(current.url)} ${t.projects.opensNewTab}`}
+                  className="link-inline font-mono text-[13px]"
+                >
+                  <span>{cleanHost(current.url)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span className="font-mono text-[12.5px] text-[var(--muted)]">
+                  {current.status}
+                </span>
+              )}
             </div>
 
-            {/* Active Single-Column Slide */}
-            <article key={current.id} data-testid="active-project-slide" className="flex flex-col">
-              <ProjectStageVisual item={current} locale={locale} />
+            <p className="mt-2 max-w-[68ch] text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
+              {current.summary}
+            </p>
 
-              <div className="border-t border-[var(--line)] p-5 sm:p-7">
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                  <div>
-                    <div className="font-mono text-[12px] text-[var(--muted)]">
-                      {current.status}
-                      {current.timeline ? ` · ${current.timeline}` : ""} · {current.role}
-                    </div>
-                    <h3 className="mt-1.5 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[25px]">
-                      {current.name}
-                    </h3>
-                  </div>
+            <ul
+              aria-label={t.projects.techStackAria(current.name)}
+              className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px] font-medium text-[var(--ink)]"
+            >
+              {current.stack.map((tech) => (
+                <li key={tech} className="inline-flex items-center gap-1.5">
+                  <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+                  <span>{tech}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
 
-                  {current.url ? (
-                    <a
-                      href={current.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${current.name} — ${cleanHost(current.url)} ${t.projects.opensNewTab}`}
-                      className="btn-ink group self-start !min-h-[40px] !px-4 !text-[13.5px]"
-                    >
-                      <span>{cleanHost(current.url)}</span>
-                      <ExternalArrow />
-                    </a>
-                  ) : null}
-                </div>
-
-                <p className="mt-3 max-w-[74ch] text-[15.5px] leading-[1.62] text-[var(--ink-2)]">
-                  {current.summary}
-                </p>
-
-                <ul
-                  aria-label={t.projects.techStackAria(current.name)}
-                  className="mt-4 flex flex-wrap items-center gap-1.5"
+        {/* Minimal Progress Dots Directly on the Ground */}
+        <div
+          role="tablist"
+          aria-label={locale === "vi" ? "Chọn dự án" : "Select project"}
+          className="mx-auto mt-4 flex max-w-[860px] items-center gap-2"
+        >
+          {items.map((proj, idx) => {
+            const active = idx === safeIndex;
+            return (
+              <button
+                key={proj.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={proj.name}
+                title={proj.name}
+                onClick={() => setIndex(idx)}
+                className="group py-2"
+              >
+                <span
+                  className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
+                    active
+                      ? "w-9 bg-[var(--line-strong)]"
+                      : "w-2 bg-[var(--line-strong)] group-hover:bg-[var(--muted)]"
+                  }`}
                 >
-                  {current.stack.map((tech) => (
-                    <li key={tech} className="chip">
-                      <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
-                      <span>{tech}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </div>
-        ) : null}
+                  {active && !reduced ? (
+                    <span
+                      key={`${proj.id}-${hovering ? "paused" : "run"}`}
+                      style={{ animationPlayState: hovering ? "paused" : "running" }}
+                      className="dot-fill block h-full w-full rounded-full bg-[var(--ink)]"
+                    />
+                  ) : active ? (
+                    <span className="block h-full w-full rounded-full bg-[var(--ink)]" />
+                  ) : null}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
