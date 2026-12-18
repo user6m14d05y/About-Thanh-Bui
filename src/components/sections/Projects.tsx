@@ -1,10 +1,12 @@
-import { useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TechIcon } from "@/components/icons/TechIcon";
-import { useTheme } from "@/hooks/use-theme";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useI18n } from "@/i18n";
 import type { ProjectItem } from "@/i18n/types";
 
 type FilterKey = "all" | "shipped" | "design" | "academic";
+
+const AUTO_INTERVAL_MS = 4600;
 
 function ExternalArrow() {
   return (
@@ -27,50 +29,212 @@ function cleanHost(url: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-function StackList({ stack, ariaLabel }: { stack: string[]; ariaLabel: string }) {
+function ProjectStageVisual({ item, locale }: { item: ProjectItem; locale: string }) {
+  if (item.image) {
+    return (
+      <div className="relative flex h-full min-h-[260px] w-full flex-col justify-end overflow-hidden bg-[var(--bg-elev)] p-3 sm:min-h-[410px] sm:p-6">
+        <div className="mx-auto w-full max-w-[820px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] shadow-[0_22px_50px_-22px_rgba(0,0,0,0.38)]">
+          <div className="flex h-9 items-center gap-2 border-b border-[var(--line)] px-3.5">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+            </span>
+            <span className="ml-1 truncate font-mono text-[12px] text-[var(--muted)]">
+              {item.url ? cleanHost(item.url) : item.name}
+            </span>
+            <span className="ml-auto rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
+              {item.status}
+            </span>
+          </div>
+          <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--bg-elev)]">
+            <img
+              src={item.image.src}
+              alt={item.image.alt}
+              loading="lazy"
+              decoding="async"
+              width={1280}
+              height={800}
+              className="block h-full w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (item.id === "tech-blog") {
+    return (
+      <div className="relative flex h-full min-h-[260px] w-full items-center justify-center bg-[var(--bg-elev)] p-4 sm:min-h-[410px] sm:p-8">
+        <div className="w-full max-w-[680px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] shadow-[0_22px_50px_-22px_rgba(0,0,0,0.34)]">
+          <div className="flex min-h-[40px] items-center justify-between gap-2 border-b border-[var(--line)] px-3.5 py-2 sm:px-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="flex shrink-0 gap-1.5" aria-hidden="true">
+                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
+              </span>
+              <span className="ml-1 truncate font-mono text-[12px] font-medium text-[var(--ink)] sm:text-[12.5px]">
+                thanhbtdev.id.vn
+              </span>
+            </div>
+            <span className="shrink-0 rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
+              #1 Google · 32.6% CTR
+            </span>
+          </div>
+          <div className="space-y-2 p-4 font-mono text-[12.5px] leading-[1.65] sm:p-5 sm:text-[13px]">
+            <div className="text-[var(--muted)]">
+              ~/thanhbt/blog <span className="text-[var(--accent)]">$</span>{" "}
+              <span className="font-medium text-[var(--ink)]">pnpm db:migrate --up</span>
+            </div>
+            <div className="grid gap-1.5 pt-1">
+              {[
+                ["01_posts_ssr.ts", "SSR schema & slugs", "38ms"],
+                ["02_redis_cache.ts", "TTL 300s query cache", "19ms"],
+                ["03_sitemap_seo.ts", "Search Console indexed", "64ms"],
+                ["04_turnstile.ts", "Bot shield verified", "27ms"],
+              ].map(([file, desc, ms]) => (
+                <div
+                  key={file}
+                  className="flex items-center justify-between gap-3 rounded-[8px] bg-[var(--bg-elev)] px-3 py-1.5"
+                >
+                  <span className="flex items-center gap-2 font-medium text-[var(--ink)]">
+                    <span className="text-[var(--accent)]">✓</span>
+                    <span>{file}</span>
+                  </span>
+                  <span className="hidden text-[var(--muted)] sm:inline">{desc}</span>
+                  <span className="tabular text-[var(--muted)]">{ms}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[12px]">
+              <span className="font-medium text-[var(--accent)]">
+                ● Ready — Docker Compose + Caddy TLS online
+              </span>
+              <span className="text-[var(--muted)]">rollback-safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <ul aria-label={ariaLabel} className="flex flex-wrap items-center gap-1.5">
-      {stack.map((tech) => (
-        <li key={tech} className="chip">
-          <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
-          <span>{tech}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="relative flex h-full min-h-[260px] w-full items-center justify-center bg-[var(--bg-elev)] p-4 sm:min-h-[410px] sm:p-8">
+      <div className="w-full max-w-[680px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--card)] p-5 shadow-[0_22px_50px_-22px_rgba(0,0,0,0.32)] sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3.5">
+          <div className="flex items-center gap-2 font-mono text-[12.5px]">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+            <span className="font-medium text-[var(--ink)]">
+              {item.url ? cleanHost(item.url) : item.name}
+            </span>
+          </div>
+          <span className="font-mono text-[11.5px] text-[var(--muted)]">
+            {item.role} {item.timeline ? `· ${item.timeline}` : ""}
+          </span>
+        </div>
+
+        <div className="mt-4 space-y-2.5">
+          {item.points.map((pt) => (
+            <div
+              key={pt}
+              className="flex items-start gap-2.5 rounded-[10px] bg-[var(--bg-elev)] px-3.5 py-2.5 text-[14px] leading-[1.55] text-[var(--ink)]"
+            >
+              <span className="mt-0.5 font-mono text-[var(--accent)]">→</span>
+              <span>{pt}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-2">
+          <span className="font-mono text-[11.5px] uppercase tracking-[0.04em] text-[var(--muted)]">
+            {locale === "vi" ? "Kiến trúc công nghệ" : "Core stack"}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {item.stack.map((tech) => (
+              <span key={tech} className="chip">
+                <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+                <span>{tech}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function Projects() {
   const { t, locale } = useI18n();
-  const { theme } = useTheme();
+  const reduced = useReducedMotion();
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
 
-  const skyPalette =
-    theme === "dark"
-      ? '{"bg":"#131e28","surface":"#1c2c3a","accent":"#3b82a6"}'
-      : '{"bg":"#c6d3df","surface":"#dde6ee","accent":"#5f84a2"}';
-
-  const sandPalette =
-    theme === "dark"
-      ? '{"bg":"#211c16","surface":"#2f2820","accent":"#b08454"}'
-      : '{"bg":"#d9ccb7","surface":"#eae1d3","accent":"#a8794a"}';
-
-  const matchesFilter = (item: ProjectItem): boolean => {
+  const visible = t.projects.items.filter((item) => {
     if (filter === "all") return true;
     if (filter === "shipped") return item.kind === "production" || item.kind === "client";
     if (filter === "design") return item.kind === "design";
     return item.kind === "academic";
-  };
+  });
 
-  const visible = t.projects.items.filter(matchesFilter);
-  const oceanSport = visible.find((p) => p.id === "oceansport");
-  const techBlog = visible.find((p) => p.id === "tech-blog");
-  const galleryItems = visible.filter(
-    (p) => p.image && p.id !== "oceansport" && p.id !== "tech-blog",
-  );
-  const ledgerItems = visible.filter(
-    (p) => !p.image && p.id !== "oceansport" && p.id !== "tech-blog",
-  );
+  const safeIndex = visible.length > 0 ? index % visible.length : 0;
+  const current = visible[safeIndex] ?? visible[0];
+
+  const goNext = useCallback(() => {
+    if (visible.length <= 1) return;
+    setIndex((prev) => (prev + 1) % visible.length);
+  }, [visible.length]);
+
+  const goPrev = useCallback(() => {
+    if (visible.length <= 1) return;
+    setIndex((prev) => (prev - 1 + visible.length) % visible.length);
+  }, [visible.length]);
+
+  const isAutoRunning = !reduced && !paused && !hovering && visible.length > 1;
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const activeBtn = rail.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (activeBtn) {
+      const targetLeft = activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.offsetWidth / 2;
+      rail.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: reduced ? "auto" : "smooth",
+      });
+    }
+  }, [safeIndex, filter, reduced]);
+
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!isAutoRunning) {
+      if (bar) bar.style.transform = "scaleX(0)";
+      return;
+    }
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const ratio = Math.min(1, elapsed / AUTO_INTERVAL_MS);
+      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (elapsed >= AUTO_INTERVAL_MS) {
+        goNext();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isAutoRunning, safeIndex, filter, goNext]);
 
   const filterTabs: { key: FilterKey; label: string }[] = [
     { key: "all", label: t.projects.filters.all },
@@ -82,17 +246,16 @@ export default function Projects() {
   return (
     <section id="projects" className="section section-rule">
       <div className="wrap">
-        {/* Header + Recessed Segmented Filter */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        {/* Concise Header + Category Filter */}
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="eyebrow">
               <span>01</span>
               <span aria-hidden="true">·</span>
-              <span>{locale === "vi" ? "DỰ ÁN TIÊU BIỂU" : "SELECTED WORK"}</span>
+              <span>{locale === "vi" ? "DỰ ÁN" : "PROJECTS"}</span>
             </div>
-            <h2 className="h2-runon mt-3">
-              {t.projects.heading} <span className="muted">{t.projects.headingMuted}</span>
-            </h2>
+            <h2 className="section-heading mt-2.5">{t.projects.heading}</h2>
+            <p className="section-sub">{t.projects.headingMuted}</p>
           </div>
 
           <div role="group" aria-label={t.projects.filterAria} className="seg self-start">
@@ -101,7 +264,10 @@ export default function Projects() {
                 key={tab.key}
                 type="button"
                 aria-pressed={filter === tab.key}
-                onClick={() => setFilter(tab.key)}
+                onClick={() => {
+                  setFilter(tab.key);
+                  setIndex(0);
+                }}
                 className="seg__btn"
               >
                 {tab.label}
@@ -110,388 +276,147 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Row 1: Flagship Asymmetric Bento (7fr OceanSport / 5fr Tech Blog with live terminal-run) */}
-        {oceanSport || techBlog ? (
-          <div className="mt-10 grid gap-5 lg:grid-cols-12">
-            {oceanSport ? (
-              <article className="card lg:col-span-7">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
-                  <span className="font-mono">
-                    {oceanSport.status} · {oceanSport.timeline}
-                  </span>
-                  {oceanSport.url ? (
-                    <a
-                      href={oceanSport.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${oceanSport.name} — ${cleanHost(oceanSport.url)} ${t.projects.opensNewTab}`}
-                      className="group inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)]"
-                    >
-                      <span>{cleanHost(oceanSport.url)}</span>
-                      <ExternalArrow />
-                    </a>
-                  ) : null}
-                </div>
-
-                <h3>{oceanSport.name}</h3>
-                <p>{oceanSport.summary}</p>
-
-                <div className="mt-4">
-                  <StackList
-                    stack={oceanSport.stack}
-                    ariaLabel={t.projects.techStackAria(oceanSport.name)}
-                  />
-                </div>
-
-                {oceanSport.image ? (
-                  <div
-                    className="panel"
-                    data-fx="gradient-mesh"
-                    data-fx-palette={skyPalette}
-                    style={
-                      {
-                        "--p-h": "clamp(260px, 24vw, 350px)",
-                        "--vx": "50%",
-                        "--vy": "60%",
-                      } as CSSProperties
-                    }
-                  >
-                    <div className="stage">
-                      <div
-                        className="at-corner fit to-edge"
-                        style={
-                          {
-                            "--ax": "24px",
-                            "--ay": "24px",
-                            "--cut": "24px",
-                          } as CSSProperties
-                        }
-                      >
-                        <div className="ui ui-panel overflow-hidden">
-                          <div className="ui-head">
-                            <span className="ui-dots" aria-hidden="true">
-                              <i />
-                              <i />
-                              <i />
-                            </span>
-                            <span className="ui-title font-mono text-[12px]">
-                              oceansport.pro.vn
-                            </span>
-                            <span className="ui-spacer" />
-                            <span className="ui-chip ui-chip--accent">Sepay QR · JWT</span>
-                          </div>
-                          <div className="media-frame">
-                            <img
-                              src={oceanSport.image.src}
-                              alt={oceanSport.image.alt}
-                              loading="lazy"
-                              decoding="async"
-                              width={1280}
-                              height={800}
-                              className="media-zoom block h-auto w-full object-cover object-top"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
-              </article>
-            ) : null}
-
-            {techBlog ? (
-              <article className="card lg:col-span-5">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
-                  <span className="font-mono">#1 Google · 32.6% CTR</span>
-                  {techBlog.url ? (
-                    <a
-                      href={techBlog.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${techBlog.name} — ${cleanHost(techBlog.url)} ${t.projects.opensNewTab}`}
-                      className="group inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)]"
-                    >
-                      <span>{cleanHost(techBlog.url)}</span>
-                      <ExternalArrow />
-                    </a>
-                  ) : null}
-                </div>
-
-                <h3>{techBlog.name}</h3>
-                <p>{techBlog.summary}</p>
-
-                <div className="mt-4">
-                  <StackList
-                    stack={techBlog.stack.slice(0, 6)}
-                    ariaLabel={t.projects.techStackAria(techBlog.name)}
-                  />
-                </div>
-
-                <div
-                  className="panel"
-                  data-fx="gradient-mesh"
-                  data-fx-palette={sandPalette}
-                  style={
-                    {
-                      "--p-h": "clamp(270px, 24vw, 350px)",
-                      "--vx": "48%",
-                      "--vy": "58%",
-                    } as CSSProperties
-                  }
-                >
-                  <div className="stage stage--fade-b">
-                    <div
-                      className="at-corner fit"
-                      style={{ "--ax": "20px", "--ay": "24px" } as CSSProperties}
-                    >
-                      <div
-                        key={locale}
-                        className="ui ui-panel ui-term"
-                        data-ui="terminal-run"
-                        data-ui-loop
-                      >
-                        <div className="ui-term__head">
-                          <span className="ui-dots" aria-hidden="true">
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                          <span className="ui-term__title">thanhbt/tech-blog</span>
-                          <span className="ui-meta">bash</span>
-                          <span className="ui-spacer" />
-                          <span className="ui-chip ui-chip--plain ui-term__branch">
-                            <svg
-                              viewBox="0 0 16 16"
-                              aria-hidden="true"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <circle cx="5" cy="3.5" r="1.5" />
-                              <circle cx="5" cy="12.5" r="1.5" />
-                              <circle cx="11" cy="5.5" r="1.5" />
-                              <path d="M5 5v6M11 7c0 2.6-6 1.8-6 4" />
-                            </svg>
-                            main
-                          </span>
-                        </div>
-                        <div className="ui-term__screen" data-term-screen>
-                          <div className="ui-term__track" data-term-track>
-                            <div className="ui-term__ln ui-term__cmd">
-                              <span className="ui-term__cwd">
-                                ~/<span className="ui-term__up">thanhbt/</span>blog
-                              </span>
-                              <span className="ui-term__sig">$</span>
-                              <span className="ui-term__typed" data-term-cmd>
-                                pnpm db:migrate --up
-                              </span>
-                            </div>
-                            <div
-                              className="ui-term__ln ui-term__meter"
-                              data-term-out
-                              data-term-meter
-                            >
-                              <span className="ui-term__bar" style={{ "--p": 1 } as CSSProperties}>
-                                <i />
-                              </span>
-                              <span className="ui-term__count" data-term-count>
-                                4 of 4 migrations
-                              </span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
-                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">01_posts_ssr.ts</span>
-                              <span className="ui-term__n">up</span>
-                              <span className="ui-term__t">38ms</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
-                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">02_redis_cache.ts</span>
-                              <span className="ui-term__n">TTL 300s</span>
-                              <span className="ui-term__t">19ms</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
-                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">03_sitemap_seo.ts</span>
-                              <span className="ui-term__n">indexed</span>
-                              <span className="ui-term__t">64ms</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
-                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">04_turnstile.ts</span>
-                              <span className="ui-term__n">verified</span>
-                              <span className="ui-term__t">27ms</span>
-                            </div>
-                            <div
-                              className="ui-term__ln ui-term__gap"
-                              data-term-out
-                              aria-hidden="true"
-                            />
-                            <div className="ui-term__ln ui-term__sum" data-term-out>
-                              <span className="ui-term__key">Schema</span>
-                              <span className="ui-term__val">4 applied</span>
-                              <span className="ui-term__dim">(rollback-ready)</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__done" data-term-out data-term-done>
-                              <span className="ui-term__ok">
-                                <svg viewBox="0 0 16 16" aria-hidden="true">
-                                  <path d="m4.5 8.3 2.4 2.4 4.6-5" />
-                                </svg>
-                              </span>
-                              <b>Ready</b>
-                              <span className="ui-term__dim">SSR + Redis online</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__cmd" data-term-next>
-                              <span className="ui-term__cwd">
-                                ~/<span className="ui-term__up">thanhbt/</span>blog
-                              </span>
-                              <span className="ui-term__sig">$</span>
-                              <span className="ui-term__typed" />
-                              <i className="ui-term__caret" aria-hidden="true" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ) : null}
-          </div>
-        ) : null}
-
-        {/* Row 2: Visual Gallery Cards (3-up when all, 2-up when shipped, split feature when single design item) */}
-        {galleryItems.length === 1 ? (
-          <div className="mt-8">
-            {galleryItems.map((item) => (
-              <article key={item.id} className="card card--split">
-                <div className="card__body">
-                  <span className="font-mono text-[12.5px] text-[var(--muted)]">
-                    {item.status} · {item.role}
-                  </span>
-                  <h3 className="card__title mt-2 !text-[24px] !leading-[1.25]">{item.name}</h3>
-                  <p className="card__text mt-3">{item.summary}</p>
-                  <ul className="card__points">
-                    {item.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  <div className="mt-5">
-                    <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
-                  </div>
-                </div>
-                {item.image ? (
-                  <div className="panel media-frame !min-h-[300px]">
-                    <img
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={1280}
-                      height={800}
-                      className="media-zoom h-full w-full object-cover object-top"
-                    />
-                  </div>
-                ) : null}
-              </article>
-            ))}
-          </div>
-        ) : galleryItems.length > 1 ? (
+        {/* Single-Column (1 col) Auto-Advancing Project Showcase */}
+        {current ? (
           <div
-            className={`mt-5 grid gap-5 ${
-              galleryItems.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
-            }`}
+            onMouseEnter={() => setHovering(true)}
+            onMouseLeave={() => setHovering(false)}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--card)] shadow-sm"
           >
-            {galleryItems.map((item) => (
-              <article key={item.id} className="card">
-                {item.image ? (
-                  <div className="panel panel--top panel--wide media-frame">
-                    <img
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={1280}
-                      height={800}
-                      className="media-zoom h-full w-full object-cover object-top"
-                    />
-                  </div>
-                ) : null}
-                <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[12px] text-[var(--muted)]">
-                  <span>{item.status}</span>
-                  <span>{item.role}</span>
-                </div>
-                <h3>{item.name}</h3>
-                <p>{item.summary}</p>
-                <div className="mt-4 pt-1">
-                  <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : null}
-
-        {/* Row 3: Architectural 1px Hairline Ledger for Storefronts & Academic Foundations */}
-        {ledgerItems.length > 0 ? (
-          <div className="mt-14">
-            <h3 className="mb-4 font-mono text-[12.5px] font-medium uppercase tracking-[0.04em] text-[var(--muted)]">
-              {t.projects.archiveHeading}
-            </h3>
-            <div className="rows">
-              {ledgerItems.map((item) => (
-                <article
-                  key={item.id}
-                  className="row-item grid items-start gap-4 lg:grid-cols-12 lg:gap-6"
-                >
-                  <div className="lg:col-span-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 lg:block">
-                      <h4 className="text-[18px] font-medium tracking-[-0.02em] text-[var(--ink)]">
-                        {item.name}
-                      </h4>
-                      {item.timeline ? (
-                        <span className="block font-mono text-[12px] text-[var(--muted)] lg:mt-1">
-                          {item.timeline} · {item.role}
-                        </span>
-                      ) : (
-                        <span className="block font-mono text-[12px] text-[var(--muted)] lg:mt-1">
-                          {item.role}
-                        </span>
-                      )}
-                    </div>
-                    {item.url ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.name} — ${cleanHost(item.url)} ${t.projects.opensNewTab}`}
-                        className="group mt-2 inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--accent)] hover:underline"
-                      >
-                        <span>{cleanHost(item.url)}</span>
-                        <ExternalArrow />
-                      </a>
-                    ) : null}
-                  </div>
-
-                  <p className="m-0 text-[15.5px] leading-[1.6] text-[var(--ink-2)] lg:col-span-5">
-                    {item.summary}
-                  </p>
-
-                  <div className="lg:col-span-4 lg:flex lg:justify-end">
-                    <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
-                  </div>
-                </article>
-              ))}
+            {/* Top Progress Line */}
+            <div className="relative h-[2.5px] w-full bg-[var(--line)]">
+              <span
+                ref={progressRef}
+                aria-hidden="true"
+                style={{ transform: "scaleX(0)" }}
+                className="block h-full w-full origin-left bg-[var(--accent)]"
+              />
             </div>
+
+            {/* Project Selector Rail & Playback Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-4 py-3 sm:px-6">
+              <div
+                ref={railRef}
+                className="relative flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <span className="mr-1.5 shrink-0 font-mono text-[12.5px] font-medium tabular text-[var(--muted)]">
+                  {String(safeIndex + 1).padStart(2, "0")}/{String(visible.length).padStart(2, "0")}
+                </span>
+                {visible.map((proj, idx) => {
+                  const active = idx === safeIndex;
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setIndex(idx)}
+                      className={`shrink-0 rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                        active
+                          ? "bg-[var(--action)] text-[var(--action-ink)]"
+                          : "text-[var(--muted)] hover:bg-[var(--bg-elev)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {proj.name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {visible.length > 1 ? (
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPaused((p) => !p)}
+                    aria-pressed={paused}
+                    aria-label={
+                      paused
+                        ? locale === "vi"
+                          ? "Tiếp tục tự động chuyển dự án"
+                          : "Resume project autoplay"
+                        : locale === "vi"
+                          ? "Tạm dừng tự động chuyển dự án"
+                          : "Pause project autoplay"
+                    }
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
+                  >
+                    {paused ? (
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M5.2 3.6v8.8c0 .6.66.98 1.18.65l6.5-4.4a.78.78 0 0 0 0-1.3L6.38 2.95c-.52-.33-1.18.05-1.18.65Z" />
+                      </svg>
+                    ) : (
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="4.2" y="3.2" width="2.7" height="9.6" rx="0.8" />
+                        <rect x="9.1" y="3.2" width="2.7" height="9.6" rx="0.8" />
+                      </svg>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label={locale === "vi" ? "Dự án trước" : "Previous project"}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label={locale === "vi" ? "Dự án tiếp theo" : "Next project"}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)]"
+                  >
+                    →
+                  </button>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Active Single-Column Slide */}
+            <article key={current.id} data-testid="active-project-slide" className="flex flex-col">
+              <ProjectStageVisual item={current} locale={locale} />
+
+              <div className="border-t border-[var(--line)] p-5 sm:p-7">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                  <div>
+                    <div className="font-mono text-[12px] text-[var(--muted)]">
+                      {current.status}
+                      {current.timeline ? ` · ${current.timeline}` : ""} · {current.role}
+                    </div>
+                    <h3 className="mt-1.5 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[25px]">
+                      {current.name}
+                    </h3>
+                  </div>
+
+                  {current.url ? (
+                    <a
+                      href={current.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${current.name} — ${cleanHost(current.url)} ${t.projects.opensNewTab}`}
+                      className="btn-ink group self-start !min-h-[40px] !px-4 !text-[13.5px]"
+                    >
+                      <span>{cleanHost(current.url)}</span>
+                      <ExternalArrow />
+                    </a>
+                  ) : null}
+                </div>
+
+                <p className="mt-3 max-w-[74ch] text-[15.5px] leading-[1.62] text-[var(--ink-2)]">
+                  {current.summary}
+                </p>
+
+                <ul
+                  aria-label={t.projects.techStackAria(current.name)}
+                  className="mt-4 flex flex-wrap items-center gap-1.5"
+                >
+                  {current.stack.map((tech) => (
+                    <li key={tech} className="chip">
+                      <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </div>
         ) : null}
       </div>

@@ -1,6 +1,8 @@
 import { EMAIL, GITHUB, SITE_DOMAIN, navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
+import LangToggle from "./LangToggle";
 import { BrandMark } from "./Nav";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Footer() {
   const { t } = useI18n();
@@ -13,7 +15,7 @@ export default function Footer() {
             <a
               href="#home"
               translate="no"
-              className="inline-flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.03em] text-[var(--ink)]"
+              className="group inline-flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.03em] text-[var(--ink)]"
             >
               <BrandMark className="h-6 w-6 shrink-0" />
               <span>{SITE_DOMAIN}</span>
@@ -21,6 +23,10 @@ export default function Footer() {
             <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[var(--ink-2)]">
               {t.footer.tagline}
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <LangToggle />
+              <ThemeToggle />
+            </div>
             <p className="mt-4 font-mono text-[12.5px] text-[var(--muted)]">
               © {new Date().getFullYear()} {t.brand.fullName} ({t.brand.handle})
             </p>

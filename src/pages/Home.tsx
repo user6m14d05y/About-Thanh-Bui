@@ -1,4 +1,5 @@
 import MossWaterBackground from "@/components/effects/MossWaterBackground";
+import FloatingContactDock from "@/components/layout/FloatingContactDock";
 import Footer from "@/components/layout/Footer";
 import Nav from "@/components/layout/Nav";
 import About from "@/components/sections/About";
@@ -30,6 +31,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <FloatingContactDock />
     </>
   );
 }

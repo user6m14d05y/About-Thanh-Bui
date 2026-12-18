@@ -12,9 +12,8 @@ export default function Awards() {
           <span>{locale === "vi" ? "GIẢI THƯỞNG & CHỨNG CHỈ" : "HONORS & CERTIFICATIONS"}</span>
         </div>
 
-        <h2 className="h2-runon mt-3">
-          {t.awards.heading} <span className="muted">{t.awards.headingMuted}</span>
-        </h2>
+        <h2 className="section-heading mt-2.5">{t.awards.heading}</h2>
+        <p className="section-sub">{t.awards.headingMuted}</p>
 
         {/* Documentary photographs (zero captions underneath per tasteskill craft rule) */}
         <div className="mt-10 grid gap-5 md:grid-cols-2">

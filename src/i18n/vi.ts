@@ -47,9 +47,9 @@ export const vi: Dictionary = {
     themeDarkTitle: "Giao diện tối",
   },
   hero: {
-    eyebrow: "Bùi Trọng Thành · Thực tập Full-stack / Backend · Đắk Lắk & Remote",
-    headline: "Xây dựng trọn vẹn ứng dụng web và hạ tầng chạy nó.",
-    lead: "Từ giao diện Vue/Nuxt và React, API Laravel và Node.js/Express đến MySQL, Redis, Docker và đường ống CI/CD tự động đưa sản phẩm lên vận hành thực tế.",
+    eyebrow: "Bùi Trọng Thành · Full-stack / Backend",
+    headline: "Phát triển Web Full-stack.",
+    lead: "Xây dựng giao diện Vue/Nuxt, React, API Laravel & Node.js cùng hệ thống MySQL, Redis, Docker CI/CD vận hành thực tế.",
     viewProjectsCta: "Xem dự án",
     facts: [
       { value: "5 dự án", label: "Đã dựng & chạy thực tế" },
@@ -92,9 +92,8 @@ export const vi: Dictionary = {
     },
   ],
   projects: {
-    heading: "Sản phẩm đã dựng và đưa lên chạy thật.",
-    headingMuted:
-      "Từ hệ thống CMS SSR đứng #1 Google đến nền tảng thương mại điện tử đối soát thanh toán QR tự động.",
+    heading: "Dự án tiêu biểu.",
+    headingMuted: "Tự động chuyển dự án — rê chuột để dừng hoặc chọn xem trực tiếp.",
     filterAria: "Lọc dự án theo nhóm",
     filters: {
       all: "Tất cả · 8",
@@ -255,24 +254,23 @@ export const vi: Dictionary = {
     ],
   },
   systems: {
-    heading: "Cách một tính năng đi từ mã nguồn lên máy chủ.",
-    headingMuted:
-      "Xử lý webhook thanh toán an toàn, giảm tải cơ sở dữ liệu bằng Redis và tự động hóa triển khai qua Docker.",
+    heading: "Kiến trúc & vận hành.",
+    headingMuted: "Đối soát webhook an toàn, Redis cache và tự động triển khai qua Docker.",
     diffCard: {
-      title: "Xác thực chữ ký & đối soát thanh toán tức thì",
-      body: "Mỗi webhook ngân hàng đều kiểm tra khóa bảo mật và cập nhật trạng thái đơn hàng trong một giao dịch nguyên tử.",
+      title: "Đối soát webhook tức thì",
+      body: "Kiểm tra khóa bảo mật thời gian cố định và cập nhật đơn hàng trong giao dịch nguyên tử.",
       comment: "Dùng hằng số thời gian cố định khi kiểm tra webhook token.",
       applyBtn: "Áp dụng bản vá",
       appliedChip: "Đã áp dụng",
     },
     hubCard: {
-      title: "Luồng dữ liệu 4 tầng tách biệt rõ ràng",
-      body: "Giao diện SSR/SPA gọi qua cổng reverse proxy SSL vào tầng API, kết hợp Redis cache trước khi chạm tới MySQL.",
+      title: "Luồng dữ liệu 4 tầng",
+      body: "Giao diện SSR/SPA đi qua reverse proxy SSL vào tầng API, kết hợp Redis cache và MySQL.",
       aria: "Sơ đồ kết nối giữa Vue/Nuxt, React, Laravel/Express API, Redis, MySQL và Docker",
     },
     pipeCard: {
-      title: "Đẩy mã nguồn lên nhánh chính là máy chủ tự cập nhật",
-      body: "GitHub Actions tự động kéo mã mới, kiểm tra bản dựng, đóng gói container Docker Compose và cấp chứng chỉ SSL qua Caddy.",
+      title: "Tự động deploy với CI/CD",
+      body: "GitHub Actions tự kéo mã mới, build container Docker Compose và cấp SSL qua Caddy.",
       commitMsg: "Tối ưu Redis cache & migration rollback",
       runningChip: "Đang triển khai",
       passedChip: "Hoàn tất",
@@ -280,15 +278,14 @@ export const vi: Dictionary = {
   },
   about: {
     statementParts: [
-      { text: "Một lập trình viên hiểu cả " },
-      { text: "giao diện người dùng, ", accent: true },
-      { text: "cấu trúc truy vấn dữ liệu ", accent: false },
-      { text: "lẫn container vận hành trên máy chủ ", accent: true },
-      { text: "sẽ giúp đội ngũ đưa sản phẩm tới khách hàng nhanh và ổn định hơn." },
+      { text: "Làm chủ trọn vẹn từ " },
+      { text: "giao diện trình duyệt, ", accent: true },
+      { text: "truy vấn SQL ", accent: false },
+      { text: "đến container Docker ", accent: true },
+      { text: "giúp đưa sản phẩm lên vận hành nhanh và ổn định hơn." },
     ],
-    heading: "Hồ sơ kỹ thuật và nền tảng đào tạo.",
-    headingMuted:
-      "Sinh viên Lập trình Web tại FPT Polytechnic Tây Nguyên, định hướng gắn bó lâu dài với kỹ thuật hệ thống Full-stack.",
+    heading: "Hồ sơ & công nghệ.",
+    headingMuted: "Sinh viên Lập trình Web tại FPT Polytechnic Tây Nguyên.",
     p1: "Mình là Bùi Trọng Thành (thanhbt). Thay vì chỉ dừng ở bài tập mô phỏng, mình luôn đưa các dự án cá nhân và dự án khách hàng lên môi trường VPS thực tế: tự trỏ tên miền, cấu hình Nginx/Caddy, tối ưu bộ nhớ đệm Redis và theo dõi thứ hạng tìm kiếm trên Google Search Console.",
     p2: "Mình đang tìm kiếm vị trí Thực tập sinh Full-stack hoặc Backend để trực tiếp tham gia phát triển sản phẩm thương mại cùng đội ngũ kỹ sư giàu kinh nghiệm, từng bước tiến tới mục tiêu trở thành Senior Full-stack Engineer.",
     portraitAlt: "Chân dung Bùi Trọng Thành (thanhbt)",
@@ -347,9 +344,8 @@ export const vi: Dictionary = {
     ],
   },
   awards: {
-    heading: "Giải thưởng và chứng chỉ học thuật.",
-    headingMuted:
-      "Ghi nhận tốc độ thao tác, nền tảng JavaScript nâng cao và kỹ năng quản trị vận hành website tại FPT Polytechnic.",
+    heading: "Giải thưởng & chứng chỉ.",
+    headingMuted: "Thành tích học thuật và thực hành tại FPT Polytechnic.",
     items: [
       {
         code: "BEES TYPE 2025",
@@ -373,9 +369,8 @@ export const vi: Dictionary = {
       "Giảng viên và thí sinh chụp ảnh lưu niệm tại cuộc thi BEES TYPE 2025 FPT Polytechnic",
   },
   contact: {
-    heading: "Trao đổi trực tiếp về vị trí thực tập hoặc dự án.",
-    headingMuted:
-      "Gửi email nhanh qua biểu mẫu bên cạnh hoặc tải bản CV PDF 1 trang để chuyển tới bộ phận tuyển dụng.",
+    heading: "Liên hệ hợp tác.",
+    headingMuted: "Trao đổi nhanh về vị trí thực tập hoặc dự án phát triển web.",
     locationLine: "Đắk Lắk, Việt Nam · Nhận làm việc từ xa (Remote) hoặc chuyển nơi làm.",
     directEmailLabel: "Địa chỉ email chính thức",
     copyEmailBtn: "Sao chép email",

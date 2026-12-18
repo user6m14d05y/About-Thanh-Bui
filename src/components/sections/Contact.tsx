@@ -82,7 +82,6 @@ function ArrowRightIcon() {
 
 export default function Contact() {
   const { t, locale } = useI18n();
-  const [topicIdx, setTopicIdx] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -132,10 +131,7 @@ export default function Contact() {
       return;
     }
 
-    const topic = t.contact.topics[topicIdx] ?? t.contact.topics[0];
-    const finalSubject = subject.trim()
-      ? `[${topic}] ${subject.trim()}`
-      : `[${topic}] ${t.contact.defaultSubject}`;
+    const finalSubject = subject.trim() || t.contact.defaultSubject;
     const bodyLines = [
       `${t.contact.mailBodyName}: ${name.trim()}`,
       `${t.contact.mailBodyEmail}: ${email.trim()}`,
@@ -160,18 +156,17 @@ export default function Contact() {
           <div className="eyebrow">
             <span>05</span>
             <span aria-hidden="true">·</span>
-            <span>{locale === "vi" ? "LIÊN HỆ TRỰC TIẾP" : "DIRECT CONTACT"}</span>
+            <span>{locale === "vi" ? "LIÊN HỆ" : "CONTACT"}</span>
           </div>
 
-          <h2 className="h2-runon mt-3">
-            {t.contact.heading} <span className="muted">{t.contact.headingMuted}</span>
-          </h2>
+          <h2 className="section-heading mt-2.5">{t.contact.heading}</h2>
+          <p className="section-sub">{t.contact.headingMuted}</p>
 
-          <p className="mt-5 text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
+          <p className="mt-4 text-[15px] leading-[1.6] text-[var(--ink-2)]">
             {t.contact.locationLine}
           </p>
 
-          <div className="mt-8 border-t border-[var(--line)] pt-6">
+          <div className="mt-7 border-t border-[var(--line)] pt-6">
             <span className="block font-mono text-[11.5px] uppercase tracking-[0.04em] text-[var(--muted)]">
               {t.contact.directEmailLabel}
             </span>
@@ -198,7 +193,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[var(--line)] pt-6">
+          <div className="mt-7 border-t border-[var(--line)] pt-6">
             <ul aria-label={t.contact.socialsAria} className="flex flex-wrap items-center gap-2">
               {socials.map((s) => (
                 <li key={s.name}>
@@ -218,7 +213,7 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Right 7 cols: Accessible Inline-Validated Message Form */}
+        {/* Right 7 cols: Clean Direct Form (Topic selector removed) */}
         <div className="lg:col-span-7">
           <form
             noValidate
@@ -234,26 +229,7 @@ export default function Contact() {
               </div>
             ) : null}
 
-            <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-2 block text-[13.5px] font-medium text-[var(--ink)]">
-                {t.contact.topicLegend}
-              </legend>
-              <div className="seg">
-                {t.contact.topics.map((topic, idx) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    aria-pressed={topicIdx === idx}
-                    onClick={() => setTopicIdx(idx)}
-                    className="seg__btn"
-                  >
-                    {topic}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"

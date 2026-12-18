@@ -47,9 +47,9 @@ export const en: Dictionary = {
     themeDarkTitle: "Dark mode",
   },
   hero: {
-    eyebrow: "Bùi Trọng Thành · Open to Full-stack / Backend Internship · Remote",
-    headline: "Web applications built end to end, down to the server.",
-    lead: "From Vue/Nuxt and React interfaces to Laravel and Node.js/Express APIs, MySQL, Redis, Docker containers, and automated GitHub Actions pipelines running in production.",
+    eyebrow: "Bùi Trọng Thành · Full-stack / Backend",
+    headline: "Full-stack Web Developer.",
+    lead: "Building Vue/Nuxt & React frontends, Laravel & Node.js APIs, and Docker CI/CD systems running in production.",
     viewProjectsCta: "Explore work",
     facts: [
       { value: "5 products", label: "Built & shipped to real users" },
@@ -92,9 +92,8 @@ export const en: Dictionary = {
     },
   ],
   projects: {
-    heading: "Shipped and deployed web products.",
-    headingMuted:
-      "From a custom SSR CMS ranked #1 on Google Search to e-commerce with real-time bank QR reconciliation.",
+    heading: "Selected Projects.",
+    headingMuted: "Auto-playing showcase — hover to pause or pick any project below.",
     filterAria: "Filter projects by category",
     filters: {
       all: "All · 8",
@@ -253,24 +252,23 @@ export const en: Dictionary = {
     ],
   },
   systems: {
-    heading: "How a feature travels from commit to server.",
-    headingMuted:
-      "Signed payment webhooks, Redis-backed query caching, and automated Docker rollouts on every push.",
+    heading: "Systems & Delivery.",
+    headingMuted: "Signed webhooks, Redis caching, and automated Docker rollouts.",
     diffCard: {
-      title: "Verifies payment webhooks atomically",
-      body: "Incoming bank callbacks validate constant-time signatures before reconciling order state inside a database transaction.",
+      title: "Atomic webhook verification",
+      body: "Validates constant-time bank signatures before updating order state in one transaction.",
       comment: "Use timingSafeEqual on the Sepay webhook signature.",
       applyBtn: "Apply patch",
       appliedChip: "Applied",
     },
     hubCard: {
-      title: "Four decoupled layers from browser to VPS",
-      body: "SSR and SPA views route through TLS reverse proxies into stateless APIs backed by Redis cache and MySQL.",
+      title: "4-layer service topology",
+      body: "SSR and SPA views route through TLS proxies into APIs backed by Redis and MySQL.",
       aria: "Architecture diagram connecting Vue/Nuxt and React through Laravel/Express APIs to Redis, MySQL, and Docker",
     },
     pipeCard: {
-      title: "Every push to main ships straight to production",
-      body: "GitHub Actions pulls the commit, runs checks, builds Docker Compose images, and reloads Caddy TLS automatically.",
+      title: "Automated CI/CD rollouts",
+      body: "GitHub Actions builds Docker Compose images, runs migrations, and reloads Caddy TLS.",
       commitMsg: "Add rollback-safe migration & Redis TTL",
       runningChip: "Deploying",
       passedChip: "Passed",
@@ -278,15 +276,14 @@ export const en: Dictionary = {
   },
   about: {
     statementParts: [
-      { text: "An engineer who understands " },
-      { text: "the interface in the browser, ", accent: true },
-      { text: "the SQL query plan ", accent: false },
-      { text: "and the Docker container running it ", accent: true },
-      { text: "helps a team ship cleaner software with fewer handoff gaps." },
+      { text: "Owning the " },
+      { text: "browser interface, ", accent: true },
+      { text: "SQL query plan ", accent: false },
+      { text: "and Docker container ", accent: true },
+      { text: "ships cleaner software with fewer handoff gaps." },
     ],
-    heading: "Engineering background and technical specification.",
-    headingMuted:
-      "Web Programming student at FPT Polytechnic Tây Nguyên, focused on production-ready Full-stack systems.",
+    heading: "Profile & Stack.",
+    headingMuted: "Web Programming student at FPT Polytechnic Tây Nguyên.",
     p1: "I am Bùi Trọng Thành (thanhbt). Rather than leaving projects on localhost, I deploy my personal and client applications onto real Linux servers — configuring DNS, Nginx/Caddy TLS, Redis caching, and automated GitHub Actions workflows while measuring search performance in Google Search Console.",
     p2: "I am looking for a Full-stack or Backend Developer Internship where I can contribute to commercial products alongside an experienced engineering team, growing steadily toward Senior Full-stack Engineer.",
     portraitAlt: "Portrait of Bùi Trọng Thành (thanhbt)",
@@ -345,9 +342,8 @@ export const en: Dictionary = {
     ],
   },
   awards: {
-    heading: "Awards and academic certifications.",
-    headingMuted:
-      "Recognized at FPT Polytechnic for speed, advanced JavaScript engineering, and web administration.",
+    heading: "Awards & Certifications.",
+    headingMuted: "Academic recognition and engineering certificates at FPT Polytechnic.",
     items: [
       {
         code: "BEES TYPE 2025",
@@ -369,9 +365,8 @@ export const en: Dictionary = {
     groupPhotoAlt: "Contestants and faculty posing together at FPT Polytechnic BEES TYPE 2025",
   },
   contact: {
-    heading: "Start a conversation about an internship or build.",
-    headingMuted:
-      "Send a direct note through Gmail below or grab the single-page A4 PDF resume for your hiring team.",
+    heading: "Get in Touch.",
+    headingMuted: "Reach out directly regarding internships or web projects.",
     locationLine: "Đắk Lắk, Vietnam · Open to remote work or relocation.",
     directEmailLabel: "Direct inbox",
     copyEmailBtn: "Copy email",

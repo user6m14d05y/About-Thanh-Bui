@@ -151,9 +151,8 @@ export default function About() {
 
           {/* Right 8 cols: Biography, Unboxed Facts & 7-Row Hairline Stack Specification */}
           <div className="lg:col-span-8">
-            <h2 className="h2-runon">
-              {t.about.heading} <span className="muted">{t.about.headingMuted}</span>
-            </h2>
+            <h2 className="section-heading">{t.about.heading}</h2>
+            <p className="section-sub">{t.about.headingMuted}</p>
 
             <div className="mt-6 max-w-[65ch] space-y-4 text-[16px] leading-[1.68] text-[var(--ink-2)]">
               <p className="m-0">{t.about.p1}</p>

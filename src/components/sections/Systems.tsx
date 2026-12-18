@@ -72,9 +72,8 @@ export default function Systems() {
           <span aria-hidden="true">·</span>
           <span>{locale === "vi" ? "KIẾN TRÚC & VẬN HÀNH" : "SYSTEMS & DELIVERY"}</span>
         </div>
-        <h2 className="h2-runon mt-3">
-          {t.systems.heading} <span className="muted">{t.systems.headingMuted}</span>
-        </h2>
+        <h2 className="section-heading mt-2.5">{t.systems.heading}</h2>
+        <p className="section-sub">{t.systems.headingMuted}</p>
 
         {/* Row 1: 2-Up Architectural Cards (Diff Review + 4-Layer Hub Diagram) */}
         <div className="mt-10 grid gap-5 lg:grid-cols-2">

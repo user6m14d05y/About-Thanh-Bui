@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
-import LangToggle from "./LangToggle";
-import ThemeToggle from "./ThemeToggle";
 
 export function BrandMark({ className = "h-7 w-7 shrink-0" }: { className?: string }) {
   return (
@@ -21,29 +19,9 @@ export function BrandMark({ className = "h-7 w-7 shrink-0" }: { className?: stri
   );
 }
 
-function DownloadIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
-      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-    </svg>
-  );
-}
-
 export default function Nav() {
   const { t } = useI18n();
   const [active, setActive] = useState("home");
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -79,27 +57,14 @@ export default function Nav() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <header
       style={{
-        background: open ? "var(--bg)" : "color-mix(in oklab, var(--bg) 82%, transparent)",
+        background: "color-mix(in oklab, var(--bg) 82%, transparent)",
       }}
       className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] backdrop-blur-md"
     >
-      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-3">
+      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-4">
         <a
           href="#main"
           className="absolute left-0 top-2 z-[60] -translate-y-[220%] rounded-[var(--radius-sm)] bg-[var(--action)] px-4 py-2.5 text-[14px] font-medium text-[var(--action-ink)] transition-transform focus:translate-y-0"
@@ -114,21 +79,24 @@ export default function Nav() {
         >
           <BrandMark className="h-7 w-7 shrink-0 sm:h-[30px] sm:w-[30px]" />
           <span>{t.brand.handle}</span>
-          <span className="hidden font-mono text-[12.5px] font-normal tracking-normal text-[var(--muted)] min-[360px]:inline">
+          <span className="hidden font-mono text-[12.5px] font-normal tracking-normal text-[var(--muted)] min-[380px]:inline">
             .cv
           </span>
         </a>
 
-        <nav aria-label={t.nav.mainNavAria} className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-8">
+        <nav
+          aria-label={t.nav.mainNavAria}
+          className="-mr-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="flex items-center gap-4 pr-1 sm:gap-6 lg:gap-8">
             {navIds.map((id) => {
               const isActive = active === id;
               return (
-                <li key={id}>
+                <li key={id} className="shrink-0">
                   <a
                     href={`#${id}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="nav-link"
+                    className="nav-link !text-[13.5px] sm:!text-[14.5px]"
                   >
                     {t.nav.links[id]}
                   </a>
@@ -137,79 +105,7 @@ export default function Nav() {
             })}
           </ul>
         </nav>
-
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <LangToggle />
-          <ThemeToggle />
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--bg-elev)] lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
-        </div>
       </div>
-
-      {open ? (
-        <div
-          id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 overflow-y-auto overscroll-contain border-t border-[var(--line)] bg-[var(--bg)] lg:hidden"
-        >
-          <div className="wrap flex min-h-full flex-col justify-between py-6">
-            <ul className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
-              {navIds.map((id, idx) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    onClick={() => setOpen(false)}
-                    className={`flex min-h-[56px] items-center justify-between text-[22px] font-medium tracking-[-0.03em] ${
-                      active === id ? "text-[var(--accent)]" : "text-[var(--ink)]"
-                    }`}
-                  >
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-[12px] text-[var(--muted)]">0{idx + 1}</span>
-                      <span>{t.nav.links[id]}</span>
-                    </span>
-                    <span aria-hidden="true" className="text-[16px] text-[var(--muted)]">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 grid gap-3">
-              <a
-                href={t.cv.href}
-                download={t.cv.filename}
-                onClick={() => setOpen(false)}
-                className="btn-tonal w-full"
-              >
-                <DownloadIcon />
-                <span>{t.cv.downloadCta}</span>
-              </a>
-              <a href="#contact" onClick={() => setOpen(false)} className="btn-ink w-full">
-                {t.nav.contactCta}
-              </a>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </header>
   );
 }
