@@ -6,7 +6,7 @@ export default function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--bg)] pt-14 pb-8">
+    <footer className="relative z-10 border-t border-[var(--line)] pt-14 pb-8">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
@@ -112,7 +112,7 @@ export default function Footer() {
               fontWeight: 500,
               fontSize: "152px",
               letterSpacing: "-0.04em",
-              color: "color-mix(in oklab, var(--ink) 12%, var(--bg))",
+              color: "color-mix(in oklab, var(--ink) 13%, transparent)",
             }}
           >
             thanhbt.cv

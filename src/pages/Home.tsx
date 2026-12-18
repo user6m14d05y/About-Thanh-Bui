@@ -1,3 +1,4 @@
+import MossWaterBackground from "@/components/effects/MossWaterBackground";
 import Footer from "@/components/layout/Footer";
 import Nav from "@/components/layout/Nav";
 import About from "@/components/sections/About";
@@ -18,8 +19,9 @@ export default function Home() {
 
   return (
     <>
+      <MossWaterBackground theme={theme} />
       <Nav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative z-10 outline-none">
         <Hero />
         <Projects />
         <Systems />

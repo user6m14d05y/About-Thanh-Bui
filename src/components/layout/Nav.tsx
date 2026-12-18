@@ -93,7 +93,12 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]">
+    <header
+      style={{
+        background: open ? "var(--bg)" : "color-mix(in oklab, var(--bg) 82%, transparent)",
+      }}
+      className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] backdrop-blur-md"
+    >
       <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-3">
         <a
           href="#main"
