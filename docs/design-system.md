@@ -39,7 +39,7 @@ Modeled on the restraint and craft bar of `x.ai` and `figma.com`: a warm gallery
 
 ## Section Rhythm & Authored Moments
 
-1. **Hero (`#home`)**: 5/7 split — word-by-word masked rise `<h1>`, solid ink & tonal CV actions, unboxed hairline proof figures, and a `painterly-landscape` studio stage holding the interactive 4-layer 3D orthographic stack.
+1. **Hero (`#home`)**: Centered editorial composition — interactive magnetic cursor-following portrait avatar (`perspective` tilt + smooth spring translation + cursor light sheen), word-by-word masked rise `<h1>`, solid ink & tonal CV actions, and unboxed hairline proof figures.
 2. **Selected Work (`#projects`)**: Asymmetric `7fr / 5fr` flagship bento (`OceanSport` live storefront + `Personal Tech Blog` live `terminal-run` DB migration CLI), 3-up visual gallery (`Forum STS`, `Lan Anh Beauty`, `Predator Watch Store`), and `1px` hairline ledger (`thanhbt Camera`, `Ocean Fashion`, `TBS Mobile`).
 3. **Systems & Delivery (`#systems`)**: 2-up `diff-review` (`Sepay` webhook `timingSafeEqual` patch) + animated SVG 4-layer architecture hub, followed by a wide split `pipeline-board` (`GitHub Actions` → `Docker Compose` → `Caddy TLS`).
 4. **Profile & Specification (`#about`)**: Scroll-scrubbed `word-highlight` statement moment, `4:5` portrait + single-page A4 CV PDF card, and a 7-row `1px` hairline production stack ledger.

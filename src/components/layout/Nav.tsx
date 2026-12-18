@@ -4,27 +4,20 @@ import { useI18n } from "@/i18n";
 import LangToggle from "./LangToggle";
 import ThemeToggle from "./ThemeToggle";
 
-export function BrandMark({ className = "h-6 w-6 shrink-0" }: { className?: string }) {
+export function BrandMark({ className = "h-7 w-7 shrink-0" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="7" fill="var(--ink)" />
-      <path d="M16 7.4L24.6 11.5L16 15.6L7.4 11.5L16 7.4Z" fill="var(--bg)" />
-      <path
-        d="M7.6 16.2L16 20.2L24.4 16.2"
-        stroke="var(--bg)"
-        strokeOpacity="0.78"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <span
+      className={`relative inline-block overflow-hidden rounded-full border border-[var(--line-strong)] bg-[var(--bg-elev)] shadow-sm ${className}`}
+    >
+      <img
+        src="/images/thanhbt-avatar-sm.jpg"
+        alt=""
+        width={64}
+        height={64}
+        decoding="async"
+        className="block h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
       />
-      <path
-        d="M7.6 20.6L16 24.6L24.4 20.6"
-        stroke="var(--accent)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    </span>
   );
 }
 
@@ -101,7 +94,7 @@ export default function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]">
-      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-2">
+      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-3">
         <a
           href="#main"
           className="absolute left-0 top-2 z-[60] -translate-y-[220%] rounded-[var(--radius-sm)] bg-[var(--action)] px-4 py-2.5 text-[14px] font-medium text-[var(--action-ink)] transition-transform focus:translate-y-0"
@@ -112,17 +105,17 @@ export default function Nav() {
         <a
           href="#home"
           translate="no"
-          className="inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap text-[17px] font-medium tracking-[-0.03em] text-[var(--ink)] sm:text-[18px]"
+          className="group inline-flex min-h-[40px] shrink-0 items-center gap-2.5 whitespace-nowrap text-[17px] font-medium tracking-[-0.03em] text-[var(--ink)] sm:text-[18px]"
         >
-          <BrandMark className="h-[22px] w-[22px] shrink-0 sm:h-6 sm:w-6" />
+          <BrandMark className="h-7 w-7 shrink-0 sm:h-[30px] sm:w-[30px]" />
           <span>{t.brand.handle}</span>
-          <span className="hidden font-mono text-[12.5px] font-normal tracking-normal text-[var(--muted)] min-[380px]:inline">
+          <span className="hidden font-mono text-[12.5px] font-normal tracking-normal text-[var(--muted)] min-[360px]:inline">
             .cv
           </span>
         </a>
 
         <nav aria-label={t.nav.mainNavAria} className="hidden lg:block">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {navIds.map((id) => {
               const isActive = active === id;
               return (
@@ -130,19 +123,9 @@ export default function Nav() {
                   <a
                     href={`#${id}`}
                     aria-current={isActive ? "true" : undefined}
-                    className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3 text-[14.5px] font-medium transition-colors ${
-                      isActive
-                        ? "bg-[var(--bg-elev)] text-[var(--ink)]"
-                        : "text-[var(--muted)] hover:text-[var(--ink)]"
-                    }`}
+                    className="nav-link"
                   >
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                      />
-                    ) : null}
-                    <span>{t.nav.links[id]}</span>
+                    {t.nav.links[id]}
                   </a>
                 </li>
               );
@@ -153,20 +136,6 @@ export default function Nav() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LangToggle />
           <ThemeToggle />
-          <a
-            href={t.cv.href}
-            download={t.cv.filename}
-            className="btn-tonal hidden !min-h-[40px] !px-3.5 !text-[13.5px] md:inline-flex"
-          >
-            <DownloadIcon />
-            <span>{t.cv.shortLabel}</span>
-          </a>
-          <a
-            href="#contact"
-            className="btn-ink hidden !min-h-[40px] !px-4 !text-[13.5px] sm:inline-flex"
-          >
-            {t.nav.contactCta}
-          </a>
           <button
             type="button"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--bg-elev)] lg:hidden"

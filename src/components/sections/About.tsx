@@ -128,8 +128,8 @@ export default function About() {
                 alt={t.about.portraitAlt}
                 loading="lazy"
                 decoding="async"
-                width={900}
-                height={1125}
+                width={1080}
+                height={1485}
                 className="media-zoom h-full w-full object-cover object-center"
               />
             </div>
