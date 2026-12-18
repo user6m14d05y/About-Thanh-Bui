@@ -1,365 +1,78 @@
-import { useState } from "react";
-import { TechChip } from "@/components/icons/TechIcon";
-import type { ProjectKind } from "@/data/profile";
+import { useState, type CSSProperties } from "react";
+import { TechIcon } from "@/components/icons/TechIcon";
+import { useTheme } from "@/hooks/use-theme";
 import { useI18n } from "@/i18n";
-import type { Dictionary, ProjectItem } from "@/i18n/types";
+import type { ProjectItem } from "@/i18n/types";
 
 type FilterKey = "all" | "shipped" | "design" | "academic";
 
-function ExternalIcon() {
+function ExternalArrow() {
   return (
     <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
+      viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.1"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
     >
-      <path d="M7 17L17 7M8 7h9v9" />
+      <path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" />
     </svg>
   );
 }
 
-function BrowserChrome({ host }: { host: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-9 items-center gap-1.5 border-b border-[var(--line)] bg-[var(--surface)] px-3.5"
-    >
-      <span className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-      <span className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-      <span className="h-2.5 w-2.5 rounded-full bg-[var(--line-strong)]" />
-      <span
-        className="ml-2.5 truncate rounded bg-[var(--bg)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--ink-2)]"
-        translate="no"
-      >
-        {host}
-      </span>
-    </div>
-  );
+function cleanHost(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-/** Live HTML product UI frames for projects without static raster files (tasteskill app-frame). */
-function ProjectAppFrame({
-  kind,
-  host,
-  mocks,
-}: {
-  kind: "tech-blog" | "camera-store";
-  host: string;
-  mocks: Dictionary["projects"]["mocks"];
-}) {
-  if (kind === "tech-blog") {
-    return (
-      <div
-        role="img"
-        aria-label={mocks.techBlogAria}
-        className="overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg)]"
-      >
-        <BrowserChrome host={host} />
-        <div aria-hidden="true" className="grid gap-3.5 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
-              {mocks.techBlogTag}
-            </span>
-            <span className="tabular text-[12px] font-medium text-[var(--ink-2)]" translate="no">
-              200 OK · SSR · TLS 1.3
-            </span>
-          </div>
-
-          <div className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] p-4">
-            <p className="font-display text-[16px] font-semibold leading-snug text-[var(--ink)]">
-              {mocks.techBlogHeadline}
-            </p>
-            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="rounded-[6px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2">
-                <span className="block text-[12px] text-[var(--ink-2)]">Google Search</span>
-                <span className="tabular text-[14px] font-semibold text-[var(--accent)]">
-                  {mocks.techBlogMetric1}
-                </span>
-              </div>
-              <div className="rounded-[6px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2">
-                <span className="block text-[12px] text-[var(--ink-2)]">Analytics</span>
-                <span className="tabular text-[14px] font-semibold text-[var(--ink)]">
-                  {mocks.techBlogMetric2}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-2 rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] p-3.5 text-[12.5px]">
-            <div className="flex items-center gap-2 text-[var(--ink)]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-              <span className="truncate font-medium">{mocks.techBlogMigration}</span>
-            </div>
-            <div className="flex items-center gap-2 text-[var(--ink-2)]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--line-strong)]" />
-              <span className="truncate">{mocks.techBlogPipeline}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+function StackList({ stack, ariaLabel }: { stack: string[]; ariaLabel: string }) {
   return (
-    <div
-      role="img"
-      aria-label={mocks.cameraAria}
-      className="overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg)]"
-    >
-      <BrowserChrome host={host} />
-      <div aria-hidden="true" className="grid gap-3.5 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
-            {mocks.cameraTag}
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {mocks.cameraCategories.map((cat, idx) => (
-              <span
-                key={cat}
-                className={`rounded-[6px] border px-2 py-0.5 text-[11.5px] font-medium ${
-                  idx === 0
-                    ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--ink)]"
-                    : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)]"
-                }`}
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <p className="font-display text-[15.5px] font-semibold leading-snug text-[var(--ink)]">
-          {mocks.cameraHeadline}
-        </p>
-
-        <div className="grid gap-2">
-          {mocks.cameraItems.map((item) => (
-            <div
-              key={item.name}
-              className="flex items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--ink-2)"
-                  strokeWidth="1.75"
-                  className="shrink-0"
-                >
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                  <circle cx="12" cy="13" r="3.5" />
-                </svg>
-                <div className="min-w-0">
-                  <p className="truncate text-[13.5px] font-semibold text-[var(--ink)]">
-                    {item.name}
-                  </p>
-                  <p className="truncate text-[12px] text-[var(--ink-2)]">{item.spec}</p>
-                </div>
-              </div>
-              <span className="shrink-0 rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--accent)]">
-                {item.badge}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectVisual({ p, mocks }: { p: ProjectItem; mocks: Dictionary["projects"]["mocks"] }) {
-  const host = p.url ? new URL(p.url).host : p.kind === "design" ? "figma.com" : p.name;
-
-  if (p.image) {
-    return (
-      <div className="media-frame overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface-2)]">
-        <BrowserChrome host={host} />
-        <div className="overflow-hidden">
-          <img
-            src={p.image.src}
-            alt={p.image.alt}
-            width={1600}
-            height={900}
-            loading="lazy"
-            decoding="async"
-            className="media-zoom block aspect-[16/9] w-full object-cover object-top"
-          />
-        </div>
-      </div>
-    );
-  }
-
-  if (p.mock) {
-    return <ProjectAppFrame kind={p.mock} host={host} mocks={mocks} />;
-  }
-
-  return null;
-}
-
-const shippedKinds: ProjectKind[] = ["production", "client"];
-
-function FeaturedProjectCard({
-  p,
-  visitLiveCta,
-  opensNewTab,
-  techStackAria,
-  mocks,
-}: {
-  p: ProjectItem;
-  visitLiveCta: string;
-  opensNewTab: string;
-  techStackAria: (name: string) => string;
-  mocks: Dictionary["projects"]["mocks"];
-}) {
-  const host = p.url ? new URL(p.url).host : null;
-  const hot = shippedKinds.includes(p.kind);
-
-  return (
-    <article className="card-interactive grid items-start gap-7 p-5 sm:p-7 lg:grid-cols-12 lg:gap-9">
-      <div className="min-w-0 lg:col-span-6">
-        <div className="flex flex-wrap items-center gap-2 text-[13px]">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold"
-            style={{
-              background: hot ? "var(--accent-soft)" : "var(--surface-2)",
-              color: hot ? "var(--accent)" : "var(--ink-2)",
-            }}
-          >
-            {p.kind === "production" ? (
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
-            ) : null}
-            {p.status}
-          </span>
-          {p.role ? <span className="font-medium text-[var(--ink-2)]">{p.role}</span> : null}
-          {p.timeline ? <span className="tabular text-[var(--ink-2)]">· {p.timeline}</span> : null}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-          <h3 className="text-[clamp(1.45rem,2.3vw,1.95rem)] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-            {p.name}
-          </h3>
-          {host && p.url ? (
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${visitLiveCta}: ${host} ${opensNewTab}`}
-              className="link inline-flex min-h-[44px] items-center gap-1 text-[14.5px] font-medium"
-              translate="no"
-            >
-              <span>{host}</span>
-              <ExternalIcon />
-            </a>
-          ) : null}
-        </div>
-
-        <p className="mt-2.5 text-[16px] leading-relaxed text-[var(--ink)]">{p.summary}</p>
-
-        <ul className="mt-4 grid gap-2 text-[15px] leading-relaxed text-[var(--ink-2)]">
-          {p.points.map((pt) => (
-            <li key={pt} className="relative pl-4">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-[0.72em] h-[2px] w-2 bg-[var(--accent)]"
-              />
-              {pt}
-            </li>
-          ))}
-        </ul>
-
-        {p.stack.length > 0 ? (
-          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={techStackAria(p.name)}>
-            {p.stack.map((s) => (
-              <li key={s}>
-                <TechChip name={s} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-
-      <div className="min-w-0 lg:col-span-6">
-        <ProjectVisual p={p} mocks={mocks} />
-      </div>
-    </article>
-  );
-}
-
-function AcademicCard({
-  p,
-  techStackAria,
-}: {
-  p: ProjectItem;
-  techStackAria: (name: string) => string;
-}) {
-  return (
-    <article className="card-interactive flex flex-col justify-between p-6 sm:p-7">
-      <div>
-        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-2)]">
-          <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-1 font-semibold text-[var(--ink-2)]">
-            {p.status}
-          </span>
-          {p.role ? <span className="font-medium">{p.role}</span> : null}
-          {p.timeline ? <span className="tabular">· {p.timeline}</span> : null}
-        </div>
-
-        <h4 className="mt-3 font-display text-[22px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
-          {p.name}
-        </h4>
-        <p className="mt-2 text-[15.5px] leading-relaxed text-[var(--ink)]">{p.summary}</p>
-
-        <ul className="mt-4 grid gap-2 text-[14.5px] leading-relaxed text-[var(--ink-2)]">
-          {p.points.map((pt) => (
-            <li key={pt} className="relative pl-4">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-[0.72em] h-[2px] w-2 bg-[var(--line-strong)]"
-              />
-              {pt}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {p.stack.length > 0 ? (
-        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={techStackAria(p.name)}>
-          {p.stack.map((s) => (
-            <li key={s}>
-              <TechChip name={s} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </article>
+    <ul aria-label={ariaLabel} className="flex flex-wrap items-center gap-1.5">
+      {stack.map((tech) => (
+        <li key={tech} className="chip">
+          <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+          <span>{tech}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function Projects() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const { theme } = useTheme();
   const [filter, setFilter] = useState<FilterKey>("all");
 
-  const featured = t.projects.items.filter((p) => {
-    if (p.kind === "academic") return false;
+  const skyPalette =
+    theme === "dark"
+      ? '{"bg":"#131e28","surface":"#1c2c3a","accent":"#3b82a6"}'
+      : '{"bg":"#c6d3df","surface":"#dde6ee","accent":"#5f84a2"}';
+
+  const sandPalette =
+    theme === "dark"
+      ? '{"bg":"#211c16","surface":"#2f2820","accent":"#b08454"}'
+      : '{"bg":"#d9ccb7","surface":"#eae1d3","accent":"#a8794a"}';
+
+  const matchesFilter = (item: ProjectItem): boolean => {
     if (filter === "all") return true;
-    if (filter === "shipped") return shippedKinds.includes(p.kind);
-    if (filter === "design") return p.kind === "design";
-    return false;
-  });
+    if (filter === "shipped") return item.kind === "production" || item.kind === "client";
+    if (filter === "design") return item.kind === "design";
+    return item.kind === "academic";
+  };
 
-  const academic = t.projects.items.filter((p) => {
-    if (p.kind !== "academic") return false;
-    return filter === "all" || filter === "academic";
-  });
+  const visible = t.projects.items.filter(matchesFilter);
+  const oceanSport = visible.find((p) => p.id === "oceansport");
+  const techBlog = visible.find((p) => p.id === "tech-blog");
+  const galleryItems = visible.filter(
+    (p) => p.image && p.id !== "oceansport" && p.id !== "tech-blog",
+  );
+  const ledgerItems = visible.filter(
+    (p) => !p.image && p.id !== "oceansport" && p.id !== "tech-blog",
+  );
 
-  const filterButtons: { key: FilterKey; label: string }[] = [
+  const filterTabs: { key: FilterKey; label: string }[] = [
     { key: "all", label: t.projects.filters.all },
     { key: "shipped", label: t.projects.filters.shipped },
     { key: "design", label: t.projects.filters.design },
@@ -367,62 +80,416 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="section section-alt">
+    <section id="projects" className="section section-rule">
       <div className="wrap">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        {/* Header + Recessed Segmented Filter */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h2 id="projects-title" className="section-title">
-              {t.projects.title}
+            <div className="eyebrow">
+              <span>01</span>
+              <span aria-hidden="true">·</span>
+              <span>{locale === "vi" ? "DỰ ÁN TIÊU BIỂU" : "SELECTED WORK"}</span>
+            </div>
+            <h2 className="h2-runon mt-3">
+              {t.projects.heading} <span className="muted">{t.projects.headingMuted}</span>
             </h2>
-            <p className="lead mt-4">{t.projects.lead}</p>
           </div>
 
-          <div role="group" aria-label={t.projects.filterAria} className="flex flex-wrap gap-2">
-            {filterButtons.map((btn) => {
-              const active = filter === btn.key;
-              return (
-                <button
-                  key={btn.key}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(btn.key)}
-                  className="tabular inline-flex min-h-[44px] items-center rounded-[var(--radius-sm)] border px-3.5 text-[14px] font-medium transition-colors"
-                  style={{
-                    background: active ? "var(--accent)" : "var(--surface)",
-                    color: active ? "var(--on-accent)" : "var(--ink)",
-                    borderColor: active ? "var(--accent)" : "var(--line)",
-                  }}
-                >
-                  {btn.label}
-                </button>
-              );
-            })}
+          <div role="group" aria-label={t.projects.filterAria} className="seg self-start">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                aria-pressed={filter === tab.key}
+                onClick={() => setFilter(tab.key)}
+                className="seg__btn"
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {featured.length > 0 ? (
-          <div className="mt-10 grid gap-6">
-            {featured.map((p) => (
-              <FeaturedProjectCard
-                key={p.id}
-                p={p}
-                visitLiveCta={t.projects.visitLiveCta}
-                opensNewTab={t.projects.opensNewTab}
-                techStackAria={t.projects.techStackAria}
-                mocks={t.projects.mocks}
-              />
+        {/* Row 1: Flagship Asymmetric Bento (7fr OceanSport / 5fr Tech Blog with live terminal-run) */}
+        {oceanSport || techBlog ? (
+          <div className="mt-10 grid gap-5 lg:grid-cols-12">
+            {oceanSport ? (
+              <article className="card lg:col-span-7">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
+                  <span className="font-mono">
+                    {oceanSport.status} · {oceanSport.timeline}
+                  </span>
+                  {oceanSport.url ? (
+                    <a
+                      href={oceanSport.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${oceanSport.name} — ${cleanHost(oceanSport.url)} ${t.projects.opensNewTab}`}
+                      className="group inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                    >
+                      <span>{cleanHost(oceanSport.url)}</span>
+                      <ExternalArrow />
+                    </a>
+                  ) : null}
+                </div>
+
+                <h3>{oceanSport.name}</h3>
+                <p>{oceanSport.summary}</p>
+
+                <div className="mt-4">
+                  <StackList
+                    stack={oceanSport.stack}
+                    ariaLabel={t.projects.techStackAria(oceanSport.name)}
+                  />
+                </div>
+
+                {oceanSport.image ? (
+                  <div
+                    className="panel"
+                    data-fx="gradient-mesh"
+                    data-fx-palette={skyPalette}
+                    style={
+                      {
+                        "--p-h": "clamp(260px, 24vw, 350px)",
+                        "--vx": "50%",
+                        "--vy": "60%",
+                      } as CSSProperties
+                    }
+                  >
+                    <div className="stage">
+                      <div
+                        className="at-corner fit to-edge"
+                        style={
+                          {
+                            "--ax": "24px",
+                            "--ay": "24px",
+                            "--cut": "24px",
+                          } as CSSProperties
+                        }
+                      >
+                        <div className="ui ui-panel overflow-hidden">
+                          <div className="ui-head">
+                            <span className="ui-dots" aria-hidden="true">
+                              <i />
+                              <i />
+                              <i />
+                            </span>
+                            <span className="ui-title font-mono text-[12px]">
+                              oceansport.pro.vn
+                            </span>
+                            <span className="ui-spacer" />
+                            <span className="ui-chip ui-chip--accent">Sepay QR · JWT</span>
+                          </div>
+                          <div className="media-frame">
+                            <img
+                              src={oceanSport.image.src}
+                              alt={oceanSport.image.alt}
+                              loading="lazy"
+                              decoding="async"
+                              width={1280}
+                              height={800}
+                              className="media-zoom block h-auto w-full object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+              </article>
+            ) : null}
+
+            {techBlog ? (
+              <article className="card lg:col-span-5">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--muted)]">
+                  <span className="font-mono">#1 Google · 32.6% CTR</span>
+                  {techBlog.url ? (
+                    <a
+                      href={techBlog.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${techBlog.name} — ${cleanHost(techBlog.url)} ${t.projects.opensNewTab}`}
+                      className="group inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                    >
+                      <span>{cleanHost(techBlog.url)}</span>
+                      <ExternalArrow />
+                    </a>
+                  ) : null}
+                </div>
+
+                <h3>{techBlog.name}</h3>
+                <p>{techBlog.summary}</p>
+
+                <div className="mt-4">
+                  <StackList
+                    stack={techBlog.stack.slice(0, 6)}
+                    ariaLabel={t.projects.techStackAria(techBlog.name)}
+                  />
+                </div>
+
+                <div
+                  className="panel"
+                  data-fx="gradient-mesh"
+                  data-fx-palette={sandPalette}
+                  style={
+                    {
+                      "--p-h": "clamp(270px, 24vw, 350px)",
+                      "--vx": "48%",
+                      "--vy": "58%",
+                    } as CSSProperties
+                  }
+                >
+                  <div className="stage stage--fade-b">
+                    <div
+                      className="at-corner fit"
+                      style={{ "--ax": "20px", "--ay": "24px" } as CSSProperties}
+                    >
+                      <div
+                        key={locale}
+                        className="ui ui-panel ui-term"
+                        data-ui="terminal-run"
+                        data-ui-loop
+                      >
+                        <div className="ui-term__head">
+                          <span className="ui-dots" aria-hidden="true">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span className="ui-term__title">thanhbt/tech-blog</span>
+                          <span className="ui-meta">bash</span>
+                          <span className="ui-spacer" />
+                          <span className="ui-chip ui-chip--plain ui-term__branch">
+                            <svg
+                              viewBox="0 0 16 16"
+                              aria-hidden="true"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <circle cx="5" cy="3.5" r="1.5" />
+                              <circle cx="5" cy="12.5" r="1.5" />
+                              <circle cx="11" cy="5.5" r="1.5" />
+                              <path d="M5 5v6M11 7c0 2.6-6 1.8-6 4" />
+                            </svg>
+                            main
+                          </span>
+                        </div>
+                        <div className="ui-term__screen" data-term-screen>
+                          <div className="ui-term__track" data-term-track>
+                            <div className="ui-term__ln ui-term__cmd">
+                              <span className="ui-term__cwd">
+                                ~/<span className="ui-term__up">thanhbt/</span>blog
+                              </span>
+                              <span className="ui-term__sig">$</span>
+                              <span className="ui-term__typed" data-term-cmd>
+                                pnpm db:migrate --up
+                              </span>
+                            </div>
+                            <div
+                              className="ui-term__ln ui-term__meter"
+                              data-term-out
+                              data-term-meter
+                            >
+                              <span className="ui-term__bar" style={{ "--p": 1 } as CSSProperties}>
+                                <i />
+                              </span>
+                              <span className="ui-term__count" data-term-count>
+                                4 of 4 migrations
+                              </span>
+                            </div>
+                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
+                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+                              </svg>
+                              <span className="ui-term__path">01_posts_ssr.ts</span>
+                              <span className="ui-term__n">up</span>
+                              <span className="ui-term__t">38ms</span>
+                            </div>
+                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
+                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+                              </svg>
+                              <span className="ui-term__path">02_redis_cache.ts</span>
+                              <span className="ui-term__n">TTL 300s</span>
+                              <span className="ui-term__t">19ms</span>
+                            </div>
+                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
+                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+                              </svg>
+                              <span className="ui-term__path">03_sitemap_seo.ts</span>
+                              <span className="ui-term__n">indexed</span>
+                              <span className="ui-term__t">64ms</span>
+                            </div>
+                            <div className="ui-term__ln ui-term__log" data-term-out data-term-step>
+                              <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+                              </svg>
+                              <span className="ui-term__path">04_turnstile.ts</span>
+                              <span className="ui-term__n">verified</span>
+                              <span className="ui-term__t">27ms</span>
+                            </div>
+                            <div
+                              className="ui-term__ln ui-term__gap"
+                              data-term-out
+                              aria-hidden="true"
+                            />
+                            <div className="ui-term__ln ui-term__sum" data-term-out>
+                              <span className="ui-term__key">Schema</span>
+                              <span className="ui-term__val">4 applied</span>
+                              <span className="ui-term__dim">(rollback-ready)</span>
+                            </div>
+                            <div className="ui-term__ln ui-term__done" data-term-out data-term-done>
+                              <span className="ui-term__ok">
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                  <path d="m4.5 8.3 2.4 2.4 4.6-5" />
+                                </svg>
+                              </span>
+                              <b>Ready</b>
+                              <span className="ui-term__dim">SSR + Redis online</span>
+                            </div>
+                            <div className="ui-term__ln ui-term__cmd" data-term-next>
+                              <span className="ui-term__cwd">
+                                ~/<span className="ui-term__up">thanhbt/</span>blog
+                              </span>
+                              <span className="ui-term__sig">$</span>
+                              <span className="ui-term__typed" />
+                              <i className="ui-term__caret" aria-hidden="true" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* Row 2: Visual Gallery Cards (3-up when all, 2-up when shipped, split feature when single design item) */}
+        {galleryItems.length === 1 ? (
+          <div className="mt-8">
+            {galleryItems.map((item) => (
+              <article key={item.id} className="card card--split">
+                <div className="card__body">
+                  <span className="font-mono text-[12.5px] text-[var(--muted)]">
+                    {item.status} · {item.role}
+                  </span>
+                  <h3 className="card__title mt-2 !text-[24px] !leading-[1.25]">{item.name}</h3>
+                  <p className="card__text mt-3">{item.summary}</p>
+                  <ul className="card__points">
+                    {item.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-5">
+                    <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
+                  </div>
+                </div>
+                {item.image ? (
+                  <div className="panel media-frame !min-h-[300px]">
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={1280}
+                      height={800}
+                      className="media-zoom h-full w-full object-cover object-top"
+                    />
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        ) : galleryItems.length > 1 ? (
+          <div
+            className={`mt-5 grid gap-5 ${
+              galleryItems.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
+            {galleryItems.map((item) => (
+              <article key={item.id} className="card">
+                {item.image ? (
+                  <div className="panel panel--top panel--wide media-frame">
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={1280}
+                      height={800}
+                      className="media-zoom h-full w-full object-cover object-top"
+                    />
+                  </div>
+                ) : null}
+                <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[12px] text-[var(--muted)]">
+                  <span>{item.status}</span>
+                  <span>{item.role}</span>
+                </div>
+                <h3>{item.name}</h3>
+                <p>{item.summary}</p>
+                <div className="mt-4 pt-1">
+                  <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
+                </div>
+              </article>
             ))}
           </div>
         ) : null}
 
-        {academic.length > 0 ? (
-          <div className={featured.length > 0 ? "mt-12" : "mt-10"}>
-            <h3 className="text-[clamp(1.35rem,2.1vw,1.75rem)] font-semibold tracking-[-0.02em] text-[var(--ink)]">
-              {t.projects.academicHeading}
+        {/* Row 3: Architectural 1px Hairline Ledger for Storefronts & Academic Foundations */}
+        {ledgerItems.length > 0 ? (
+          <div className="mt-14">
+            <h3 className="mb-4 font-mono text-[12.5px] font-medium uppercase tracking-[0.04em] text-[var(--muted)]">
+              {t.projects.archiveHeading}
             </h3>
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
-              {academic.map((p) => (
-                <AcademicCard key={p.id} p={p} techStackAria={t.projects.techStackAria} />
+            <div className="rows">
+              {ledgerItems.map((item) => (
+                <article
+                  key={item.id}
+                  className="row-item grid items-start gap-4 lg:grid-cols-12 lg:gap-6"
+                >
+                  <div className="lg:col-span-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 lg:block">
+                      <h4 className="text-[18px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                        {item.name}
+                      </h4>
+                      {item.timeline ? (
+                        <span className="block font-mono text-[12px] text-[var(--muted)] lg:mt-1">
+                          {item.timeline} · {item.role}
+                        </span>
+                      ) : (
+                        <span className="block font-mono text-[12px] text-[var(--muted)] lg:mt-1">
+                          {item.role}
+                        </span>
+                      )}
+                    </div>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.name} — ${cleanHost(item.url)} ${t.projects.opensNewTab}`}
+                        className="group mt-2 inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--accent)] hover:underline"
+                      >
+                        <span>{cleanHost(item.url)}</span>
+                        <ExternalArrow />
+                      </a>
+                    ) : null}
+                  </div>
+
+                  <p className="m-0 text-[15.5px] leading-[1.6] text-[var(--ink-2)] lg:col-span-5">
+                    {item.summary}
+                  </p>
+
+                  <div className="lg:col-span-4 lg:flex lg:justify-end">
+                    <StackList stack={item.stack} ariaLabel={t.projects.techStackAria(item.name)} />
+                  </div>
+                </article>
               ))}
             </div>
           </div>

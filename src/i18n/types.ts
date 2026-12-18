@@ -4,6 +4,7 @@ export type Locale = "vi" | "en";
 
 export type LayerItem = {
   id: LayerId;
+  code: string;
   name: string;
   tech: string;
   usedIn: string[];
@@ -11,17 +12,14 @@ export type LayerItem = {
 
 export type SkillGroup = {
   label: string;
-  summary: string;
   items: string[];
 };
-
-export type ProjectMockKind = "tech-blog" | "camera-store";
 
 export type ProjectItem = {
   id: string;
   name: string;
   url?: string;
-  role?: string;
+  role: string;
   timeline?: string;
   status: string;
   kind: ProjectKind;
@@ -29,18 +27,12 @@ export type ProjectItem = {
   points: string[];
   stack: string[];
   image?: { src: string; alt: string };
-  mock?: ProjectMockKind;
 };
 
 export type CertificationItem = {
   code: string;
   name: string;
   issuer: string;
-};
-
-export type MetricItem = {
-  value: string;
-  label: string;
 };
 
 export type Dictionary = {
@@ -80,36 +72,20 @@ export type Dictionary = {
     themeDarkTitle: string;
   };
   hero: {
-    statusBadge: string;
+    eyebrow: string;
     headline: string;
-    introPrefix: string;
-    summary: string;
-    facts: { label: string; value: string }[];
+    lead: string;
     viewProjectsCta: string;
-    diagramTitle: string;
-    diagramHint: string;
+    facts: { value: string; label: string }[];
+    stageTitle: string;
+    stageSub: string;
     layersAria: string;
     usedInPrefix: string;
   };
   layers: LayerItem[];
-  about: {
-    title: string;
-    p1: string;
-    p2: string;
-    portraitAlt: string;
-    metrics: MetricItem[];
-    facts: { label: string; value: string }[];
-    websiteLabel: string;
-    emailLabel: string;
-  };
-  skills: {
-    title: string;
-    lead: string;
-    groups: SkillGroup[];
-  };
   projects: {
-    title: string;
-    lead: string;
+    heading: string;
+    headingMuted: string;
     filterAria: string;
     filters: {
       all: string;
@@ -118,35 +94,57 @@ export type Dictionary = {
       academic: string;
     };
     visitLiveCta: string;
-    academicHeading: string;
+    archiveHeading: string;
     opensNewTab: string;
     techStackAria: (projectName: string) => string;
-    mocks: {
-      techBlogAria: string;
-      techBlogTag: string;
-      techBlogHeadline: string;
-      techBlogMetric1: string;
-      techBlogMetric2: string;
-      techBlogMigration: string;
-      techBlogPipeline: string;
-      cameraAria: string;
-      cameraTag: string;
-      cameraHeadline: string;
-      cameraCategories: string[];
-      cameraItems: { name: string; spec: string; badge: string }[];
-    };
     items: ProjectItem[];
   };
+  systems: {
+    heading: string;
+    headingMuted: string;
+    diffCard: {
+      title: string;
+      body: string;
+      comment: string;
+      applyBtn: string;
+      appliedChip: string;
+    };
+    hubCard: {
+      title: string;
+      body: string;
+      aria: string;
+    };
+    pipeCard: {
+      title: string;
+      body: string;
+      commitMsg: string;
+      runningChip: string;
+      passedChip: string;
+    };
+  };
+  about: {
+    statementParts: { text: string; accent?: boolean }[];
+    heading: string;
+    headingMuted: string;
+    p1: string;
+    p2: string;
+    portraitAlt: string;
+    facts: { label: string; value: string }[];
+    websiteLabel: string;
+    emailLabel: string;
+    stackHeading: string;
+    groups: SkillGroup[];
+  };
   awards: {
-    title: string;
-    lead: string;
+    heading: string;
+    headingMuted: string;
     items: CertificationItem[];
     stagePhotoAlt: string;
     groupPhotoAlt: string;
   };
   contact: {
-    title: string;
-    lead: string;
+    heading: string;
+    headingMuted: string;
     locationLine: string;
     directEmailLabel: string;
     copyEmailBtn: string;

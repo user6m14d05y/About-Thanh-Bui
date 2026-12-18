@@ -27,7 +27,7 @@ export const cvFiles = {
   },
 } as const;
 
-export const navIds = ["about", "skills", "projects", "awards", "contact"] as const;
+export const navIds = ["projects", "systems", "about", "awards", "contact"] as const;
 export type NavId = (typeof navIds)[number];
 
 export type LayerId = "ui" | "api" | "data" | "infra";

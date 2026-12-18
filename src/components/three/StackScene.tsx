@@ -8,23 +8,23 @@ import type { LayerItem } from "@/i18n/types";
 
 const PALETTE = {
   light: {
-    slab: "#ffffff",
-    slabOpacity: 0.9,
-    edge: "#101826",
-    glyph: "#e2e8f0",
-    accent: "#0f8a7c",
-    accentEdge: "#084c44",
-    guide: "#94a3b8",
-    shadow: 0.28,
+    slab: "#fafaf7",
+    slabOpacity: 0.94,
+    edge: "#191917",
+    glyph: "#e7e5de",
+    accent: "#1b7f52",
+    accentEdge: "#083620",
+    guide: "#4f4f4a",
+    shadow: 0.3,
   },
   dark: {
-    slab: "#172336",
-    slabOpacity: 0.92,
-    edge: "#93adc8",
-    glyph: "#23344e",
-    accent: "#2dd4bf",
-    accentEdge: "#ccfbf1",
-    guide: "#475e7a",
+    slab: "#1b1e24",
+    slabOpacity: 0.94,
+    edge: "#c0c4ce",
+    glyph: "#292e38",
+    accent: "#4ade9b",
+    accentEdge: "#ecfdf5",
+    guide: "#6c7280",
     shadow: 0.58,
   },
 } as const;
@@ -32,8 +32,8 @@ const PALETTE = {
 type Colors = (typeof PALETTE)[Theme];
 
 const SLAB = { w: 3.3, h: 0.16, d: 2.25 };
-const GAP_OPEN = 1.04;
-const GAP_CLOSED = 0.26;
+const GAP_OPEN = 1.02;
+const GAP_CLOSED = 0.28;
 
 type Spring = { x: number; v: number };
 const step = (s: Spring, target: number, k: number, c: number, dt: number) => {
@@ -139,9 +139,9 @@ function Stack({ theme, reduced, layers, active, onActive, onToggle, onReady }: 
 
   useEffect(() => {
     const cam = camera as THREE.OrthographicCamera;
-    cam.zoom = Math.max(42, Math.min(size.width / 5.1, size.height / 5.3));
+    cam.zoom = Math.max(40, Math.min(size.width / 5.2, size.height / 5.4));
     cam.position.set(10, 8.1, 10);
-    cam.lookAt(0, 0, 0);
+    cam.lookAt(0, -0.15, 0);
     cam.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
@@ -257,8 +257,8 @@ function Stack({ theme, reduced, layers, active, onActive, onToggle, onReady }: 
                 <meshStandardMaterial
                   color={isActive ? c.accent : c.slab}
                   transparent
-                  opacity={dim ? c.slabOpacity * 0.52 : isActive ? 0.96 : c.slabOpacity}
-                  roughness={0.55}
+                  opacity={dim ? c.slabOpacity * 0.56 : isActive ? 0.96 : c.slabOpacity}
+                  roughness={0.52}
                 />
                 <Edges color={isActive ? c.accentEdge : c.edge} threshold={20} />
               </RoundedBox>
@@ -271,10 +271,10 @@ function Stack({ theme, reduced, layers, active, onActive, onToggle, onReady }: 
         position={[0, -((layers.length - 1) / 2) * GAP_OPEN - 0.44, 0]}
         opacity={c.shadow}
         scale={8.8}
-        blur={2.5}
+        blur={2.4}
         far={4}
         frames={1}
-        color={theme === "dark" ? "#000000" : "#101826"}
+        color="#0f0f0e"
       />
     </>
   );
@@ -290,13 +290,13 @@ export default function StackScene(props: StackProps) {
       gl={{ antialias: true, alpha: true }}
       camera={{ position: [10, 8.1, 10], zoom: 100, near: 0.1, far: 100 }}
       onCreated={({ camera, gl }) => {
-        camera.lookAt(0, 0, 0);
+        camera.lookAt(0, -0.15, 0);
         gl.domElement.setAttribute("aria-hidden", "true");
       }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[6, 10, 4]} intensity={1.3} />
+      <ambientLight intensity={1.18} />
+      <directionalLight position={[6, 10, 4]} intensity={1.28} />
       <directionalLight position={[-6, 4, -2]} intensity={0.35} />
       <Stack {...props} />
     </Canvas>

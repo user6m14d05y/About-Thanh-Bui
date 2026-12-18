@@ -1,44 +1,47 @@
 ---
-name: thanhbt.cv Portfolio Design System
-description: Precision software architecture sheet in Light and Dark mode with equal edges, interactive 4-layer 3D software stack, and bilingual CV download.
+name: thanhbt.cv Editorial Software Architecture System
+description: Warm gallery stone & obsidian software architecture portfolio built with tasteskill 2.5.1 (baked WebGL shader panels, live developer UI fragments, interactive 3D stack, and bilingual A4 CV PDFs).
 colors:
-  paper-bg: "#f6f7f9"
-  paper-bg-alt: "#edf0f4"
-  paper-surface: "#ffffff"
-  paper-surface-2: "#e4e9f0"
-  paper-ink: "#101826"
-  paper-ink-2: "#475569"
-  paper-teal: "#0c6e63"
-  night-bg: "#0b111b"
-  night-bg-alt: "#0f1724"
-  night-surface: "#131d2e"
-  night-surface-2: "#1b283d"
-  night-ink: "#edf2f7"
-  night-ink-2: "#9eb0c7"
-  night-teal: "#2dd4bf"
+  light-bg: "#f3f3f0"
+  light-elev: "#e9e8e3"
+  light-card: "#ffffff"
+  light-ink: "#0f0f0e"
+  light-muted: "#62625c"
+  light-accent: "#1b7f52"
+  dark-bg: "#08090a"
+  dark-elev: "#111215"
+  dark-card: "#141518"
+  dark-ink: "#f2f2ef"
+  dark-muted: "#8f9198"
+  dark-accent: "#4ade9b"
 ---
 
 # Design System: thanhbt.cv (Bùi Trọng Thành)
 
 ## Overview
 
-**Creative Direction: "Precision Software Sheet"**
+**Creative Direction: "Editorial Software Architecture" (`tasteskill 2.5.1` + `craft-floor`)**
 
-Built around strict left/right edge alignment (`.wrap`), neutral 92% architectural surfaces, full-color authentic technology icons, an interactive 4-layer orthographic 3D stack (`StackScene.tsx`), and tactile hover micro-interactions (`-2px` card lift, `1.025` image zoom inside frames, button step/press).
+Modeled on the restraint and craft bar of `x.ai` and `figma.com`: a warm gallery stone daylight ground (`#f3f3f0`) paired with deep obsidian dark mode (`#08090a`), solid ink primary actions, weight-500 tight-tracked typography, real WebGL shader grounds (`fx.js` baked to 2× DPR 2D canvases so WebGL contexts are immediately freed), live product UI fragments (`ui.js`: `terminal-run`, `diff-review`, `pipeline-board`), an orthographic 3D architecture stack (`StackScene.tsx`), and non-repetitive section rhythms.
 
 ## Colors
 
-- **Light Mode**: `--bg: #f6f7f9`, `--bg-alt: #edf0f4`, `--surface: #ffffff`, `--ink: #101826`, `--ink-2: #475569`, `--accent: #0c6e63`.
-- **Dark Mode**: `--bg: #0b111b`, `--bg-alt: #0f1724`, `--surface: #131d2e`, `--ink: #edf2f7`, `--ink-2: #9eb0c7`, `--accent: #2dd4bf`.
-- **Zero Violet Rule**: Page chrome uses zero violet or lavender tokens; third-party brand logos retain their authentic brand colors.
+- **Light Mode**: `--bg: #f3f3f0`, `--bg-elev: #e9e8e3`, `--card: #ffffff`, `--ink: #0f0f0e`, `--muted: #62625c`, `--action: #0f0f0e`, `--accent: #1b7f52`.
+- **Dark Mode**: `--bg: #08090a`, `--bg-elev: #111215`, `--card: #141518`, `--ink: #f2f2ef`, `--muted: #8f9198`, `--action: #f2f2ef`, `--accent: #4ade9b`.
+- **Inverse Exhibition Band (`.ground-inverse`)**: `#0c0d10` obsidian gallery room used for `#awards` to break vertical rhythm cleanly.
+- **Zero Violet Rule**: Zero violet or lavender UI tokens anywhere on the page; third-party technology logos sit on crisp light `.brand-tile` or `.chip` surfaces in their authentic brand colors.
 
 ## Typography
 
-- **Display & Headings**: `Archivo` (`font-weight: 600`, `font-stretch: 104%`), self-hosted WOFF2 with Vietnamese diacritic subsets.
-- **Body & Controls**: `Be Vietnam Pro` (`400–600`, `16.5px` base, `1.65` line-height), `tabular-nums` for metrics and timelines.
+- **Display & Body**: Self-hosted `Be Vietnam Pro` (`font-weight: 500` for headings with `-0.03em` to `-0.036em` tracking — never heavy 700/800; `400–500` for body copy), full Vietnamese diacritic subsets.
+- **Technical Metadata & Code**: Self-hosted `JetBrains Mono` (`400`, `500`) for coordinates, domains, commit SHAs, CLI output, and tabular figures.
+- **Two-Sentence Run-On Headings (`.h2-runon`)**: Lead sentence in full `--ink`, run-on second sentence in `--muted`.
 
-## Layout & Micro-interactions
+## Section Rhythm & Authored Moments
 
-- Container `.wrap`: `min(1240px, calc(100% - 2 * clamp(20px, 4.5vw, 56px)))`, shared identically across `Nav`, `Hero`, all sections, and `Footer`.
-- Opaque fixed `Nav` (`68px` desktop / `60px` mobile) with `1px` bottom hairline, scroll progress indicator, `Tải CV`, and `Liên hệ`.
-- Authored hero entrance (`hero-enter`) on initial load; zero scattered scroll-reveal hiding content below the fold; full `prefers-reduced-motion: reduce` support.
+1. **Hero (`#home`)**: 5/7 split — word-by-word masked rise `<h1>`, solid ink & tonal CV actions, unboxed hairline proof figures, and a `painterly-landscape` studio stage holding the interactive 4-layer 3D orthographic stack.
+2. **Selected Work (`#projects`)**: Asymmetric `7fr / 5fr` flagship bento (`OceanSport` live storefront + `Personal Tech Blog` live `terminal-run` DB migration CLI), 3-up visual gallery (`Forum STS`, `Lan Anh Beauty`, `Predator Watch Store`), and `1px` hairline ledger (`thanhbt Camera`, `Ocean Fashion`, `TBS Mobile`).
+3. **Systems & Delivery (`#systems`)**: 2-up `diff-review` (`Sepay` webhook `timingSafeEqual` patch) + animated SVG 4-layer architecture hub, followed by a wide split `pipeline-board` (`GitHub Actions` → `Docker Compose` → `Caddy TLS`).
+4. **Profile & Specification (`#about`)**: Scroll-scrubbed `word-highlight` statement moment, `4:5` portrait + single-page A4 CV PDF card, and a 7-row `1px` hairline production stack ledger.
+5. **Honors & Certifications (`#awards`)**: Full-bleed `.ground-inverse` dark gallery band with `16:10` documentary frames and 3 certification columns.
+6. **Direct Contact & Footer (`#contact`)**: Direct `contact@thanhbt.cv` copy/download controls, inline-validated message form, and monumental edge-to-edge `thanhbt.cv` SVG wordmark close.

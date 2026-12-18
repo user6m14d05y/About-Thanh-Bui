@@ -1,5 +1,4 @@
-import SocialIcon from "@/components/icons/SocialIcon";
-import { EMAIL, navIds, SITE_DOMAIN, socials } from "@/data/profile";
+import { EMAIL, GITHUB, SITE_DOMAIN, navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
 import { BrandMark } from "./Nav";
 
@@ -7,103 +6,118 @@ export default function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--bg)]">
-      <div className="wrap py-12 sm:py-14">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+    <footer className="border-t border-[var(--line)] bg-[var(--bg)] pt-14 pb-8">
+      <div className="wrap">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
             <a
               href="#home"
               translate="no"
-              className="font-display inline-flex min-h-[44px] items-center gap-2 text-[20px] font-semibold tracking-[-0.025em] text-[var(--ink)]"
+              className="inline-flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.03em] text-[var(--ink)]"
             >
-              <BrandMark className="h-7 w-7 shrink-0" />
-              <span>{t.brand.handle}</span>
-              <span className="rounded-[5px] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--accent)]">
-                .cv
-              </span>
+              <BrandMark className="h-6 w-6 shrink-0" />
+              <span>{SITE_DOMAIN}</span>
             </a>
-            <p className="mt-3 max-w-[42ch] text-[15.5px] leading-relaxed text-[var(--ink-2)]">
+            <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.6] text-[var(--ink-2)]">
               {t.footer.tagline}
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.contact.socialsAria}>
-              {socials.map((s) => (
-                <li key={s.name}>
+            <p className="mt-4 font-mono text-[12.5px] text-[var(--muted)]">
+              © {new Date().getFullYear()} {t.brand.fullName} ({t.brand.handle})
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <h2 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-[var(--muted)]">
+              {t.footer.navHeading}
+            </h2>
+            <ul className="mt-3 space-y-2 text-[14.5px]">
+              {navIds.map((id) => (
+                <li key={id}>
                   <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.name}
-                    title={s.name}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    href={`#${id}`}
+                    className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
                   >
-                    <SocialIcon name={s.name} />
+                    {t.nav.links[id]}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
-            <div>
-              <h3 className="text-[14px] font-semibold text-[var(--ink)]">{t.footer.navHeading}</h3>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
-                {navIds.map((id) => (
-                  <li key={id}>
-                    <a
-                      href={`#${id}`}
-                      className="inline-flex min-h-[44px] items-center text-[15px] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-                    >
-                      {t.nav.links[id]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[14px] font-semibold text-[var(--ink)]">
-                {t.footer.resourcesHeading}
-              </h3>
-              <ul className="mt-3 grid gap-1">
-                <li>
-                  <a
-                    href={t.cv.href}
-                    download={t.cv.filename}
-                    className="link inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium"
-                  >
-                    <span>{t.cv.downloadCta}</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    translate="no"
-                    className="inline-flex min-h-[44px] items-center text-[15px] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-                  >
-                    {EMAIL}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#home"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-                  >
-                    <span>{t.footer.backToTop}</span>
-                    <span aria-hidden="true">↑</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <div className="md:col-span-3">
+            <h2 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-[var(--muted)]">
+              {t.footer.resourcesHeading}
+            </h2>
+            <ul className="mt-3 space-y-2 text-[14.5px]">
+              <li>
+                <a
+                  href={t.cv.href}
+                  download={t.cv.filename}
+                  className="font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {t.cv.downloadCta}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  translate="no"
+                  className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                >
+                  {EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GITHUB}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                >
+                  GitHub ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#home"
+                  className="inline-flex items-center gap-1 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                >
+                  <span>{t.footer.backToTop}</span>
+                  <span aria-hidden="true">↑</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-[13.5px] text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
-          <p className="tabular">
-            © {new Date().getFullYear()} <span translate="no">{t.brand.handle}</span> (
-            {t.brand.fullName}) · <span translate="no">{SITE_DOMAIN}</span>
-          </p>
-          <p>{t.footer.trademarkNote}</p>
+        <div className="mt-10 border-t border-[var(--line)] pt-5 text-[12.5px] text-[var(--muted)]">
+          {t.footer.trademarkNote}
         </div>
+
+        {/* Monumental Edge-to-Edge Architectural Wordmark Close */}
+        <svg
+          viewBox="0 0 1000 156"
+          aria-hidden="true"
+          className="mt-6 block h-auto w-full select-none"
+        >
+          <text
+            x="500"
+            y="128"
+            textAnchor="middle"
+            textLength="992"
+            lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 500,
+              fontSize: "152px",
+              letterSpacing: "-0.04em",
+              color: "color-mix(in oklab, var(--ink) 12%, var(--bg))",
+            }}
+          >
+            thanhbt.cv
+          </text>
+        </svg>
       </div>
     </footer>
   );

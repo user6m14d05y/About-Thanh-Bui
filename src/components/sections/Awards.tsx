@@ -1,60 +1,61 @@
 import { useI18n } from "@/i18n";
 
 export default function Awards() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
-    <section id="awards" aria-labelledby="awards-title" className="section">
-      <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <h2 id="awards-title" className="section-title">
-            {t.awards.title}
-          </h2>
-          <p className="lead mt-5">{t.awards.lead}</p>
-
-          <ul className="panel mt-8 divide-y divide-[var(--line)] overflow-hidden">
-            {t.awards.items.map((c) => (
-              <li key={c.code} className="grid gap-1 px-5 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-                <span
-                  className="font-display tabular text-[14.5px] font-semibold text-[var(--accent)]"
-                  translate="no"
-                >
-                  {c.code}
-                </span>
-                <span className="text-[15.5px] font-medium leading-snug text-[var(--ink)]">
-                  {c.name}
-                  <span className="mt-0.5 block text-[13.5px] font-normal text-[var(--ink-2)]">
-                    {c.issuer}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+    <section id="awards" className="section ground-inverse border-y border-[var(--line)]">
+      <div className="wrap">
+        <div className="eyebrow">
+          <span>04</span>
+          <span aria-hidden="true">·</span>
+          <span>{locale === "vi" ? "GIẢI THƯỞNG & CHỨNG CHỈ" : "HONORS & CERTIFICATIONS"}</span>
         </div>
 
-        <div className="grid gap-5 lg:col-span-7">
-          <div className="media-frame rounded-[var(--radius-lg)] border border-[var(--line)]">
+        <h2 className="h2-runon mt-3">
+          {t.awards.heading} <span className="muted">{t.awards.headingMuted}</span>
+        </h2>
+
+        {/* Documentary photographs (zero captions underneath per tasteskill craft rule) */}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="media-frame aspect-[16/10] overflow-hidden rounded-[18px] border border-[var(--line)]">
             <img
               src="/images/bees-type-2025-giai-thuong.jpg"
               alt={t.awards.stagePhotoAlt}
-              width={1600}
-              height={900}
               loading="lazy"
               decoding="async"
-              className="media-zoom block aspect-[16/10] w-full object-cover"
+              width={1280}
+              height={800}
+              className="media-zoom h-full w-full object-cover object-center"
             />
           </div>
-          <div className="media-frame rounded-[var(--radius-lg)] border border-[var(--line)]">
+
+          <div className="media-frame aspect-[16/10] overflow-hidden rounded-[18px] border border-[var(--line)]">
             <img
               src="/images/bees-type-2025-tap-the.jpg"
               alt={t.awards.groupPhotoAlt}
-              width={1600}
-              height={900}
               loading="lazy"
               decoding="async"
-              className="media-zoom block aspect-[16/8] w-full object-cover"
+              width={1280}
+              height={800}
+              className="media-zoom h-full w-full object-cover object-center"
             />
           </div>
+        </div>
+
+        {/* 3 Architectural Certification Columns */}
+        <div className="mt-10 grid gap-8 border-t border-[var(--line)] pt-8 md:grid-cols-3">
+          {t.awards.items.map((item) => (
+            <article key={item.code} className="flex flex-col">
+              <span className="font-mono text-[12.5px] font-medium text-[var(--accent)]">
+                {item.code}
+              </span>
+              <h3 className="mt-2 text-[18px] font-medium leading-[1.35] tracking-[-0.02em] text-[var(--ink)]">
+                {item.name}
+              </h3>
+              <p className="mt-1.5 text-[14.5px] text-[var(--muted)]">{item.issuer}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

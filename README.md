@@ -1,10 +1,10 @@
 # thanhbt.cv — Bùi Trọng Thành | Full-stack Web Developer
 
-Website portfolio chính thức tại **[thanhbt.cv](https://thanhbt.cv)** của **Bùi Trọng Thành (`thanhbt`)** — Full-stack Web Developer, xây dựng bằng **React 19, TypeScript, Vite, Tailwind CSS** và **React Three Fiber (Three.js)**.
+Website portfolio chính thức tại **[thanhbt.cv](https://thanhbt.cv)** của **Bùi Trọng Thành (`thanhbt`)** — Full-stack Web Developer, xây dựng bằng **React 19, TypeScript, Vite, Tailwind CSS**, **React Three Fiber (Three.js)** và bộ WebGL/UI runtime **tasteskill 2.5.1**.
 
-- **Hệ thống giao diện**: _Precision Software Sheet_ — phẳng, đồng trục lề trái/phải (`.wrap`), tương phản chuẩn WCAG AA ở cả hai chế độ **Sáng / Tối**, tự đồng bộ trước khung vẽ đầu tiên (không chớp màu).
-- **Đa ngôn ngữ (`i18n`)**: Hỗ trợ đầy đủ **Tiếng Việt (`VI`)** và **Tiếng Anh (`EN`)**, chuyển đổi tức thì trên thanh điều hướng hoặc qua `?lang=en` / `?lang=vi`, đồng bộ `<html lang>`, `<title>`, Open Graph và bản **CV PDF** tải về theo đúng ngôn ngữ đang xem (`/thanhbt-cv-vi.pdf` & `/thanhbt-cv-en.pdf`).
-- **Sơ đồ 3D tương tác**: Mô hình 4 tầng kiến trúc phần mềm (`Giao diện` → `API & nghiệp vụ` → `Dữ liệu & cache` → `Hạ tầng & CI/CD`) tải lười (`React.lazy`), chạy `frameloop="demand"` kèm lớp CSS `StillStack` dự phòng và tôn trọng `prefers-reduced-motion`.
+- **Ngôn ngữ thiết kế**: _Editorial Software Architecture_ (`x.ai` / `figma.com` craft bar) — nền đá ấm `#f3f3f0` (Light) & obsidian `#08090a` (Dark), chữ tiêu đề `weight 500` sắc nét, nút hành động màu mực đặc (`--action`), các khung nền shader WebGL (`fx.js`) được bake ra canvas 2D độ nét 2× DPR rồi giải phóng ngữ cảnh GPU ngay lập tức, kết hợp các mảnh UI kỹ thuật sống (`terminal-run`, `diff-review`, `pipeline-board`).
+- **Đa ngôn ngữ (`i18n`)**: Hỗ trợ đầy đủ **Tiếng Việt (`VI`)** và **Tiếng Anh (`EN`)**, chuyển đổi tức thì trên thanh điều hướng hoặc qua `?lang=en` / `?lang=vi`, tự đồng bộ `<html lang>`, `<title>`, Open Graph, mảnh UI tương tác và bản **CV PDF A4 1 trang** tải về theo đúng ngôn ngữ đang xem (`/thanhbt-cv-vi.pdf` & `/thanhbt-cv-en.pdf`).
+- **Sơ đồ 3D & Moment cuộn trang**: Mô hình 3D trực giao 4 tầng kiến trúc (`01 Giao diện` → `02 Backend & API` → `03 Cơ sở dữ liệu` → `04 Hạ tầng & CI/CD`) tải lười (`React.lazy`), chạy `frameloop="demand"`, kết hợp hiệu ứng cuộn chiếu sáng từng từ (`word-highlight`) ở phần tư duy kỹ thuật và tôn trọng `prefers-reduced-motion`.
 - **Tên miền & Liên hệ**: `https://thanhbt.cv` · `contact@thanhbt.cv`
 
 ---
@@ -65,10 +65,11 @@ About-Thanh-Bui/
 │   ├── seo-module.md                 # Kiến trúc module SEO, i18n, Theme & Accessibility
 │   └── seo-guide.md                  # Hướng dẫn build & khai báo Search Console
 ├── public/
-│   ├── fonts/                        # Font tự host (Archivo + Be Vietnam Pro, hỗ trợ tiếng Việt)
-│   ├── images/                       # Ảnh chân dung, giải thưởng BEES TYPE 2025 & ảnh dự án thực tế
-│   ├── thanhbt-cv-vi.pdf             # Hồ sơ CV PDF A4 bản Tiếng Việt
-│   ├── thanhbt-cv-en.pdf             # Hồ sơ CV PDF A4 bản Tiếng Anh
+│   ├── fonts/                        # Font WOFF2 tự host (Be Vietnam Pro + JetBrains Mono + Archivo)
+│   ├── images/                       # Chân dung thanhbt-portrait.jpg, BEES TYPE 2025 & ảnh dự án thực tế
+│   ├── taste/                        # Runtime WebGL shader (fx.js) & mảnh UI kỹ thuật (ui.js, cards.css)
+│   ├── thanhbt-cv-vi.pdf             # Hồ sơ CV PDF A4 1 trang bản Tiếng Việt
+│   ├── thanhbt-cv-en.pdf             # Hồ sơ CV PDF A4 1 trang bản Tiếng Anh
 │   ├── favicon.svg                   # Biểu trưng thanhbt SVG
 │   ├── opengraph.jpg                 # Ảnh chia sẻ mạng xã hội 1200×630 cho thanhbt.cv
 │   └── robots.txt                    # Quy tắc thu thập dữ liệu cho công cụ tìm kiếm
@@ -81,28 +82,29 @@ About-Thanh-Bui/
     │   ├── en.ts                     # Bộ nội dung Tiếng Anh
     │   └── index.tsx                 # I18nProvider, useI18n & đồng bộ DOM/meta theo ngôn ngữ
     ├── hooks/
+    │   ├── use-taste-runtime.ts      # Kết nối vòng đời React (theme/locale/filter) với fx.js & ui.js
     │   ├── use-theme.ts              # Quản lý chế độ Sáng / Tối & đồng bộ localStorage
     │   └── use-reduced-motion.ts     # Phát hiện tùy chọn giảm chuyển động của hệ điều hành
     ├── components/
     │   ├── layout/
-    │   │   ├── Nav.tsx               # Thanh điều hướng cố định, nút Tải CV, skip-link & menu di động
-    │   │   ├── LangToggle.tsx        # Nút chuyển đổi ngôn ngữ VI | EN
+    │   │   ├── Nav.tsx               # Thanh điều hướng tối giản 64px, nút Tải CV, skip-link & menu di động
+    │   │   ├── LangToggle.tsx        # Công tắc chuyển ngôn ngữ VI | EN dạng segmented control
     │   │   ├── ThemeToggle.tsx       # Nút chuyển đổi giao diện Sáng / Tối
-    │   │   └── Footer.tsx            # Chân trang danh mục, tải CV & liên kết mạng xã hội
+    │   │   └── Footer.tsx            # Chân trang danh mục & chữ lớn thanhbt.cv tràn lề .wrap
     │   ├── sections/
-    │   │   ├── Hero.tsx              # Bố cục mở đầu đồng trục .wrap + sơ đồ kiến trúc 3D tương tác
-    │   │   ├── About.tsx             # Giới thiệu Bùi Trọng Thành (thanhbt), số liệu & thẻ tải CV
-    │   │   ├── Skills.tsx            # Ma trận 7 nhóm công nghệ & công cụ kèm logo màu gốc
-    │   │   ├── Projects.tsx          # Bộ lọc dự án, ảnh trình duyệt thực tế & khung UI trực tiếp
-    │   │   ├── Awards.tsx            # Giải thưởng BEES TYPE 2025 & chứng chỉ FPT Polytechnic
-    │   │   └── Contact.tsx           # Kiểm tra biểu mẫu inline, sao chép email & mở Gmail tới contact@thanhbt.cv
+    │   │   ├── Hero.tsx              # Chữ mở đầu word-rise + sân khấu shader 3D 4 tầng kiến trúc
+    │   │   ├── Projects.tsx          # Bento bất đối xứng 7/5 (kèm terminal-run), lưới ảnh & bảng ledger 1px
+    │   │   ├── Systems.tsx           # Mảnh diff-review, sơ đồ SVG luồng 4 tầng & bảng CI/CD pipeline-board
+    │   │   ├── About.tsx             # Moment cuộn word-highlight, chân dung 4:5, tải CV & đặc tả công nghệ
+    │   │   ├── Awards.tsx            # Dải nền tối .ground-inverse trưng bày BEES TYPE 2025 & chứng chỉ
+    │   │   └── Contact.tsx           # Kiểm tra biểu mẫu inline, sao chép contact@thanhbt.cv & mở Gmail
     │   ├── three/
-    │   │   └── StackScene.tsx        # Cảnh 3D 4 tầng kiến trúc bằng React Three Fiber
+    │   │   └── StackScene.tsx        # Cảnh 3D trực giao 4 tầng kiến trúc bằng React Three Fiber
     │   └── icons/
     │       ├── SocialIcon.tsx        # Bộ icon SVG mạng xã hội
     │       └── TechIcon.tsx          # Bộ logo vector ngôn ngữ lập trình, framework & công cụ DevOps/AI
     ├── pages/
-    │   └── Home.tsx                  # Ghép nối các section của trang chủ
+    │   └── Home.tsx                  # Khởi tạo useTasteRuntime & ghép nối toàn bộ các section
     ├── App.tsx                       # Khởi tạo I18nProvider & trang chính
-    └── index.css                     # Design tokens Sáng/Tối & micro-interactions
+    └── index.css                     # Design tokens nền đá ấm / obsidian & quy tắc typography / tương tác
 ```

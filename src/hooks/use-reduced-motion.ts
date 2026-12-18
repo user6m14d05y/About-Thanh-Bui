@@ -17,3 +17,5 @@ export function usePrefersReducedMotion() {
 
   return reduced;
 }
+
+export const useReducedMotion = usePrefersReducedMotion;

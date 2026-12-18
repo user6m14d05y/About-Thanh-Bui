@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
 import LangToggle from "./LangToggle";
@@ -8,19 +8,19 @@ export function BrandMark({ className = "h-6 w-6 shrink-0" }: { className?: stri
   return (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
       <rect width="32" height="32" rx="7" fill="var(--ink)" />
-      <path d="M16 7.2L24.8 11.4L16 15.6L7.2 11.4L16 7.2Z" fill="var(--accent)" />
+      <path d="M16 7.4L24.6 11.5L16 15.6L7.4 11.5L16 7.4Z" fill="var(--bg)" />
       <path
-        d="M7.5 16L16 20.1L24.5 16"
+        d="M7.6 16.2L16 20.2L24.4 16.2"
         stroke="var(--bg)"
-        strokeWidth="2.1"
+        strokeOpacity="0.78"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M7.5 20.5L16 24.6L24.5 20.5"
-        stroke="var(--bg)"
-        strokeOpacity="0.58"
-        strokeWidth="2.1"
+        d="M7.6 20.6L16 24.6L24.4 20.6"
+        stroke="var(--accent)"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -31,12 +31,12 @@ export function BrandMark({ className = "h-6 w-6 shrink-0" }: { className?: stri
 function DownloadIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -51,20 +51,13 @@ export default function Nav() {
   const { t } = useI18n();
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let raf = 0;
     const ids = ["home", ...navIds];
     const updateScrollState = () => {
       raf = 0;
-      const bar = progressRef.current;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar) {
-        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
-
       if (max > 0 && window.scrollY >= max - 40) {
         setActive(navIds[navIds.length - 1]);
         return;
@@ -111,7 +104,7 @@ export default function Nav() {
       <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-2">
         <a
           href="#main"
-          className="absolute left-0 top-2 z-[60] -translate-y-[220%] rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2.5 text-[14.5px] font-semibold text-[var(--on-accent)] transition-transform focus:translate-y-0"
+          className="absolute left-0 top-2 z-[60] -translate-y-[220%] rounded-[var(--radius-sm)] bg-[var(--action)] px-4 py-2.5 text-[14px] font-medium text-[var(--action-ink)] transition-transform focus:translate-y-0"
         >
           {t.nav.skipToMain}
         </a>
@@ -119,11 +112,11 @@ export default function Nav() {
         <a
           href="#home"
           translate="no"
-          className="font-display inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-[18px] font-semibold tracking-[-0.025em] text-[var(--ink)] sm:text-[19px]"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap text-[17px] font-medium tracking-[-0.03em] text-[var(--ink)] sm:text-[18px]"
         >
-          <BrandMark />
+          <BrandMark className="h-[22px] w-[22px] shrink-0 sm:h-6 sm:w-6" />
           <span>{t.brand.handle}</span>
-          <span className="hidden rounded-[5px] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--accent)] min-[380px]:inline">
+          <span className="hidden font-mono text-[12.5px] font-normal tracking-normal text-[var(--muted)] min-[380px]:inline">
             .cv
           </span>
         </a>
@@ -137,16 +130,19 @@ export default function Nav() {
                   <a
                     href={`#${id}`}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
-                      isActive ? "text-[var(--ink)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3 text-[14.5px] font-medium transition-colors ${
+                      isActive
+                        ? "bg-[var(--bg-elev)] text-[var(--ink)]"
+                        : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    {t.nav.links[id]}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-[var(--accent)] transition-transform duration-200"
-                      style={{ transform: isActive ? "scaleX(1)" : "scaleX(0)" }}
-                    />
+                    {isActive ? (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                      />
+                    ) : null}
+                    <span>{t.nav.links[id]}</span>
                   </a>
                 </li>
               );
@@ -160,32 +156,32 @@ export default function Nav() {
           <a
             href={t.cv.href}
             download={t.cv.filename}
-            className="btn btn-outline hidden min-h-[44px] px-3.5 text-[14.5px] md:inline-flex"
+            className="btn-tonal hidden !min-h-[40px] !px-3.5 !text-[13.5px] md:inline-flex"
           >
             <DownloadIcon />
             <span>{t.cv.shortLabel}</span>
           </a>
           <a
             href="#contact"
-            className="btn btn-primary hidden min-h-[44px] px-4 text-[14.5px] sm:inline-flex"
+            className="btn-ink hidden !min-h-[40px] !px-4 !text-[13.5px] sm:inline-flex"
           >
             {t.nav.contactCta}
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)] lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--bg-elev)] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
             <svg
-              width="20"
-              height="20"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -195,13 +191,6 @@ export default function Nav() {
         </div>
       </div>
 
-      <span
-        ref={progressRef}
-        aria-hidden="true"
-        style={{ transform: "scaleX(0)" }}
-        className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[var(--accent)]"
-      />
-
       {open ? (
         <div
           id="mobile-menu"
@@ -209,17 +198,20 @@ export default function Nav() {
         >
           <div className="wrap flex min-h-full flex-col justify-between py-6">
             <ul className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
-              {navIds.map((id) => (
+              {navIds.map((id, idx) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
-                    className={`font-display flex min-h-[56px] items-center justify-between text-[22px] font-semibold tracking-[-0.02em] ${
+                    className={`flex min-h-[56px] items-center justify-between text-[22px] font-medium tracking-[-0.03em] ${
                       active === id ? "text-[var(--accent)]" : "text-[var(--ink)]"
                     }`}
                   >
-                    <span>{t.nav.links[id]}</span>
-                    <span aria-hidden="true" className="text-[16px] text-[var(--ink-2)]">
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-[12px] text-[var(--muted)]">0{idx + 1}</span>
+                      <span>{t.nav.links[id]}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-[16px] text-[var(--muted)]">
                       ↗
                     </span>
                   </a>
@@ -232,12 +224,12 @@ export default function Nav() {
                 href={t.cv.href}
                 download={t.cv.filename}
                 onClick={() => setOpen(false)}
-                className="btn btn-outline w-full"
+                className="btn-tonal w-full"
               >
                 <DownloadIcon />
                 <span>{t.cv.downloadCta}</span>
               </a>
-              <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary w-full">
+              <a href="#contact" onClick={() => setOpen(false)} className="btn-ink w-full">
                 {t.nav.contactCta}
               </a>
             </div>
