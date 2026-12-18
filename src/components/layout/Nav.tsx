@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { navIds } from "@/data/profile";
 import { useI18n } from "@/i18n";
+import ThemeToggle from "./ThemeToggle";
 
 export function BrandMark({ className = "h-7 w-7 shrink-0" }: { className?: string }) {
   return (
@@ -64,7 +65,7 @@ export default function Nav() {
       }}
       className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] backdrop-blur-md"
     >
-      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-4">
+      <div className="wrap relative flex h-[var(--nav-h)] items-center justify-between gap-3 sm:gap-6">
         <a
           href="#main"
           className="absolute left-0 top-2 z-[60] -translate-y-[220%] rounded-[var(--radius-sm)] bg-[var(--action)] px-4 py-2.5 text-[14px] font-medium text-[var(--action-ink)] transition-transform focus:translate-y-0"
@@ -86,9 +87,9 @@ export default function Nav() {
 
         <nav
           aria-label={t.nav.mainNavAria}
-          className="-mr-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <ul className="flex items-center gap-4 pr-1 sm:gap-6 lg:gap-8">
+          <ul className="flex items-center gap-4 px-1 sm:gap-6 lg:gap-8">
             {navIds.map((id) => {
               const isActive = active === id;
               return (
@@ -105,6 +106,8 @@ export default function Nav() {
             })}
           </ul>
         </nav>
+
+        <ThemeToggle />
       </div>
     </header>
   );
