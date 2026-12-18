@@ -46,20 +46,17 @@ export default function Hero() {
   const cardRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
     const card = cardRef.current;
     const img = imgRef.current;
     const glare = glareRef.current;
-    const ring = ringRef.current;
 
     if (!stage || !card || !img) return;
     if (reduced) {
       card.style.transform = "";
       img.style.transform = "";
-      if (ring) ring.style.transform = "";
       if (glare) glare.style.opacity = "0";
       return;
     }
@@ -83,15 +80,11 @@ export default function Hero() {
       cur.s += (target.s - cur.s) * ease;
 
       card.style.transform = `perspective(920px) translate3d(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px, 0) rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) scale(${cur.s.toFixed(4)})`;
-      img.style.transform = `scale(1.09) translate3d(${cur.ix.toFixed(2)}px, ${cur.iy.toFixed(2)}px, 0)`;
-
-      if (ring) {
-        ring.style.transform = `translate3d(${(cur.tx * 0.55).toFixed(2)}px, ${(cur.ty * 0.55).toFixed(2)}px, 0)`;
-      }
+      img.style.transform = `scale(1.1) translate3d(${cur.ix.toFixed(2)}px, ${cur.iy.toFixed(2)}px, 0)`;
 
       if (glare) {
         glare.style.opacity = cur.go.toFixed(3);
-        glare.style.background = `radial-gradient(circle at ${cur.gx.toFixed(1)}% ${cur.gy.toFixed(1)}%, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 44%, transparent 72%)`;
+        glare.style.background = `radial-gradient(circle at ${cur.gx.toFixed(1)}% ${cur.gy.toFixed(1)}%, rgba(255,255,255,0.32), rgba(255,255,255,0.05) 45%, transparent 72%)`;
       }
 
       const moving =
@@ -137,11 +130,7 @@ export default function Hero() {
       const pull = 1 - Math.min(1, dist / radius) * 0.45;
       const nx = Math.max(-1, Math.min(1, dx / (cr.width * 1.15)));
       const ny = Math.max(-1, Math.min(1, dy / (cr.height * 1.15)));
-      const overCard =
-        e.clientX >= cr.left - 16 &&
-        e.clientX <= cr.right + 16 &&
-        e.clientY >= cr.top - 16 &&
-        e.clientY <= cr.bottom + 16;
+      const overCircle = dist <= cr.width / 2 + 16;
 
       target.tx = nx * 24 * pull;
       target.ty = ny * 18 * pull;
@@ -151,8 +140,8 @@ export default function Hero() {
       target.iy = -ny * 6 * pull;
       target.gx = Math.max(0, Math.min(100, ((e.clientX - cr.left) / cr.width) * 100));
       target.gy = Math.max(0, Math.min(100, ((e.clientY - cr.top) / cr.height) * 100));
-      target.go = overCard ? 0.92 : 0.45 * pull;
-      target.s = overCard ? 1.035 : 1 + 0.012 * pull;
+      target.go = overCircle ? 0.9 : 0.42 * pull;
+      target.s = overCircle ? 1.04 : 1 + 0.012 * pull;
       schedule();
     };
 
@@ -186,47 +175,36 @@ export default function Hero() {
       className="relative pt-[calc(var(--nav-h)+clamp(32px,5vh,58px))] pb-[clamp(56px,7.5vh,96px)]"
     >
       <div className="wrap flex flex-col items-center text-center">
-        {/* Centered Magnetic Cursor-Following Avatar Stage */}
+        {/* Borderless Circular Magnetic Cursor-Following Avatar */}
         <div
           className="hero-enter flex flex-col items-center"
           style={{ "--enter-delay": "0ms" } as CSSProperties}
         >
-          <div className="relative">
-            {/* Tight offset halo ring hugging only the avatar frame at 0.55x parallax */}
-            <div
-              ref={ringRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2.5 rounded-[34px] border border-[var(--line)] opacity-80 will-change-transform"
+          <div
+            ref={cardRef}
+            data-testid="hero-magnetic-avatar"
+            className="relative h-[168px] w-[168px] cursor-pointer overflow-hidden rounded-full bg-[var(--bg-elev)] shadow-[0_20px_46px_-18px_rgba(15,15,14,0.34)] will-change-transform sm:h-[196px] sm:w-[196px]"
+          >
+            <img
+              ref={imgRef}
+              src="/images/thanhbt-avatar-hero.jpg"
+              alt={t.about.portraitAlt}
+              width={680}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              className="block h-full w-full select-none object-cover object-[50%_34%] will-change-transform"
+              style={{ transform: "scale(1.1)" }}
             />
-
             <div
-              ref={cardRef}
-              data-testid="hero-magnetic-avatar"
-              className="relative h-[196px] w-[176px] cursor-pointer overflow-hidden rounded-[28px] border border-[var(--line-strong)] bg-[var(--card)] p-1.5 shadow-[0_22px_50px_-20px_rgba(15,15,14,0.34)] will-change-transform sm:h-[224px] sm:w-[200px]"
-            >
-              <div className="relative h-full w-full overflow-hidden rounded-[22px] bg-[var(--bg-elev)]">
-                <img
-                  ref={imgRef}
-                  src="/images/thanhbt-avatar-hero.jpg"
-                  alt={t.about.portraitAlt}
-                  width={680}
-                  height={768}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block h-full w-full select-none object-cover object-center will-change-transform"
-                  style={{ transform: "scale(1.09)" }}
-                />
-                <div
-                  ref={glareRef}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200"
-                />
-              </div>
-            </div>
+              ref={glareRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-200"
+            />
           </div>
 
           {/* Clean architectural identity badge anchored right below avatar */}
-          <div className="eyebrow mt-6 justify-center rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 py-1.5 shadow-sm">
+          <div className="eyebrow mt-5 justify-center rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 py-1.5 shadow-sm">
             <span className="eyebrow-dot" aria-hidden="true" />
             <span translate="no" className="text-[var(--ink)]">
               {t.brand.domain}

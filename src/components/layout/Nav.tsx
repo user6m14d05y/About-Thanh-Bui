@@ -7,7 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 export function BrandMark({ className = "h-7 w-7 shrink-0" }: { className?: string }) {
   return (
     <span
-      className={`relative inline-block overflow-hidden rounded-full border border-[var(--line-strong)] bg-[var(--bg-elev)] shadow-sm ${className}`}
+      className={`relative inline-block overflow-hidden rounded-full bg-[var(--bg-elev)] ${className}`}
     >
       <img
         src="/images/thanhbt-avatar-sm.jpg"
